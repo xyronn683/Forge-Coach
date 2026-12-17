@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Forge Coach</title>
+<meta name="claude:search" content="A mobile workout coach. Answer a short assessment to get a training plan matched to your physique goal and equipment, with animated stick-figure demonstrations, set tracking and a rest timer. An iPhone-style fitness app.">
+<style>
+:root{--bg:#f2f2f7;--card:#fff;--ink:#16181d;--mut:#60646d;--acc:#b3360f;--on:#fff;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#000;--card:#1c1c1e;--ink:#f4f4f6;--mut:#a5a8b0;--acc:#ff8a5c;--on:#220900;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#000;--card:#1c1c1e;--ink:#f4f4f6;--mut:#a5a8b0;--acc:#ff8a5c;--on:#220900;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,system-ui,sans-serif}
+main{max-width:500px;margin:auto;padding:16px}
+h1{font-size:34px;margin:0 0 8px}h2{font-size:20px;margin:0}
+p{margin:6px 0;color:var(--mut)}
+.card,fieldset{background:var(--card);border:0;border-radius:14px;padding:14px;margin:10px 0}
+legend{font-weight:600;float:left;width:100%;margin-bottom:8px}
+label{display:block;padding:8px 0;clear:both}
+button{font:600 16px -apple-system,system-ui,sans-serif;min-height:44px;border:0;border-radius:10px;padding:8px 14px;background:var(--card);color:var(--ink)}
+.go,[aria-pressed=true]{background:var(--acc);color:var(--on)}
+.sets button{border:1px solid var(--mut);margin:4px 6px 0 0}.sets [aria-pressed=true]{border-color:var(--acc)}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}
+canvas{display:block;width:100%;aspect-ratio:8/5;touch-action:pan-y;background:radial-gradient(#fbfbfa,#e4e6e4);border-radius:10px}
+input{accent-color:var(--acc)}
+</style></head><body><main id="app"><p>Loading…</p></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// poses: head, shoulder, elbow, hand, hip, knee, foot (side view)
+const P={
+squat:["100,25 100,45 118,62 138,55 100,95 100,125 100,155","112,65 100,82 125,88 150,80 72,120 112,122 100,155"],
+push:["47,88 60,100 60,127 60,155 115,120 145,135 175,152","47,128 60,138 85,132 60,155 115,145 145,150 175,155"],
+pike:["68,105 75,90 62,122 50,155 115,45 140,100 165,155","52,138 70,122 80,145 50,155 115,60 140,108 165,155"],
+row:["42,108 58,112 58,85 58,60 112,132 142,144 175,155","45,68 60,75 88,85 58,60 112,108 142,132 175,155"],
+pull:["112,55 100,65 100,40 100,15 100,115 104,142 100,168","112,20 98,35 122,45 100,15 102,85 108,112 102,140"],
+bridge:["35,148 52,150 72,155 92,155 100,152 128,115 140,155","35,148 52,150 72,155 92,155 100,120 138,112 140,155"],
+lunge:["95,30 95,50 95,75 95,98 95,100 122,125 130,155","95,60 95,80 95,105 95,128 95,128 130,125 130,155"],
+core:["42,140 58,148 45,135 25,128 105,152 140,150 175,148","42,122 58,132 40,115 22,105 105,152 138,132 172,118"]};
+// pattern: [name per equipment: none, bar, gym] x [new, trained], cue
+const X={
+squat:[[["Bodyweight squat","Bodyweight squat","Goblet squat"],["Tempo squat (4 s down)","Tempo squat (4 s down)","Barbell back squat"]],"Whole foot down, knees track over toes, chest and hips rise together."],
+push:[[["Incline push-up","Incline push-up","Dumbbell bench press"],["Decline push-up","Dips","Barbell bench press"]],"Elbows angled back, ribs down. Lower with control, then press fully."],
+pike:[[["Bent-knee pike push-up","Bent-knee pike push-up","Seated dumbbell press"],["Pike push-up","Pike push-up","Standing overhead press"]],"Press in line with your head without arching your lower back."],
+row:[[["Towel row","Inverted row, knees bent","Seated cable row"],["Slow towel row (hard squeeze)","Inverted row, feet forward","Chest-supported row"]],"Drive elbows back and keep your trunk still."],
+pull:[[["","Negative chin-up","Lat pulldown"],["","Pull-up","Pull-up or pulldown"]],"Start from straight arms, shoulders away from ears, elbows to ribs."],
+bridge:[[["Glute bridge","Glute bridge","Dumbbell Romanian deadlift"],["Hamstring slide","Hamstring slide","Barbell Romanian deadlift"]],"Move from the hips with a neutral back. Squeeze glutes at the top."],
+lunge:[[["Supported split squat","Supported split squat","Dumbbell split squat"],["Bulgarian split squat","Bulgarian split squat","Bulgarian split squat"]],"Most weight on the front foot, knee following the toes."],
+core:[[["Tucked hollow hold","Tucked hollow hold","Dead bug"],["Hollow body hold","Hanging knee raise","Cable crunch"]],"Ribs down, lower back controlled, keep breathing."]};
+// extra moves: [beginner names, trained names] per equipment
+const add=(k,a,b,cue)=>X[k]=[[a,b||a],cue];
+add("lateral",["Backpack lateral raise","Backpack lateral raise","Dumbbell lateral raise"],0,"Raise out to the side to shoulder height without swinging.");
+add("rear",["Prone Y raise","Prone Y raise","Reverse fly"],0,"Small weight or none. Move from the shoulders, neck relaxed.");
+add("curl",["Backpack curl","Backpack curl","Dumbbell curl"],0,"Elbows by your sides, lower slowly.");
+add("tri",["Close-grip incline push-up","Close-grip incline push-up","Cable pushdown"],["Close-grip push-up","Close-grip push-up","Cable pushdown"],"Keep elbows close and straighten them fully.");
+add("thrust",["Elevated glute bridge","Elevated glute bridge","Dumbbell hip thrust"],["Single-leg hip thrust","Single-leg hip thrust","Barbell hip thrust"],"Chin tucked, drive through your feet, squeeze at the top.");
+add("abduct",["Side-lying leg raise","Side-lying leg raise","Cable or machine hip abduction"],0,"Keep hips stacked and lift without rolling back.");
+add("calf",["Calf raise","Calf raise","Machine calf raise"],["Single-leg calf raise","Single-leg calf raise","Machine calf raise"],"Full stretch at the bottom, pause at the top.");
+add("stepup",["Step-up","Step-up","Step-up"],0,"Use a stable step. Keep a pace where you can still speak a few words.");
+P.thrust=P.bridge;
+const AREA={push:"Chest",pike:"Shoulders",lateral:"Shoulders",rear:"Upper back",row:"Upper back",pull:"Lats",curl:"Biceps",tri:"Triceps",squat:"Quads",lunge:"Quads",bridge:"Glutes/hams",thrust:"Glutes/hams",abduct:"Glutes/hams",calf:"Calves",core:"Core",stepup:"Conditioning"};
+// routines for 2 | 3 | 4 days; number = sets
+const R={
+"Balanced athlete":["Upper:push4 row4 pike3 pull3|Lower:squat4 bridge3 lunge3 core3","Upper:push3 row3 pike3 pull3|Lower:squat4 bridge3 calf2 core3|Mixed:lunge3 push3 row3 thrust2","Upper A:push3 row3 pike3 pull3|Lower A:squat4 bridge3 calf2 core3|Upper B:pull3 push3 row3 lateral2|Lower B:lunge3 thrust3 squat2 core3"],
+"Muscle size":["Upper:push4 row4 pike3 pull3 curl2 tri2|Lower:squat4 bridge4 lunge3 calf3 core3","Chest and back:push4 row4 pull3 rear3|Legs:squat4 bridge4 lunge3 calf3|Shoulders and arms:pike4 lateral3 pull3 curl3 tri3","Upper A:push4 row4 pike3 curl2 tri2|Lower A:squat4 bridge3 lunge2 calf3|Upper B:pull4 push3 row3 lateral3|Lower B:lunge3 thrust3 squat3 calf3 core3"],
+"V-taper upper body":["Width:pull4 lateral4 push3 squat2 core3|Back and shoulders:row4 pull3 pike3 rear3 bridge2","Back width:pull4 row3 lateral3 curl2|Shoulders and chest:pike3 push3 lateral4 tri2|Back and legs:pull3 row3 squat3 bridge3 core2","Width:pull4 pike3 lateral4 curl2|Legs and core:squat3 bridge3 calf2 core3|Back:row4 pull4 rear3 push3|Shoulders and chest:pike3 push3 lateral4 tri2"],
+"Legs and glutes":["Glutes:squat4 thrust4 abduct3 push2 row2|Legs:bridge4 lunge4 calf3 pike2 pull2 core2","Glutes:thrust4 lunge3 abduct3|Upper:push3 row3 pike2 pull2 core2|Quads and hams:squat4 bridge4 lunge3 calf3","Glutes:thrust4 lunge3 abduct3 calf2|Upper:push3 row3 pike2 core3|Quads:squat4 lunge3 thrust3 calf3|Hams and upper:bridge4 abduct3 row3 push2"],
+"Max strength":["Squat and bench:squat5 push5 row4 core2|Hinge and press:bridge5 pike4 pull5 lunge2","Squat:squat5 lunge3 core3|Press:push5 pike4 tri2|Pull and hinge:bridge4 pull5 row4","Squat:squat5 bridge3 core3|Bench:push5 row4 tri3|Hinge:bridge5 lunge3 calf2|Press and pull:pike5 pull4 curl2"],
+"Lean and fit":["Circuit A:squat3 push3 row3 core3 stepup3|Circuit B:bridge3 lunge3 pike3 pull3 core3","Upper:push3 row3 pike2 pull2|Lower:squat3 bridge3 lunge3|Conditioning:stepup4 core4 push2 row2","Upper A:push3 row3 pike3 core3|Lower A:squat3 lunge3 stepup3 calf2|Upper B:pull3 push3 row3 tri2|Lower B:bridge3 thrust3 stepup3 core3"]};
+// goal: priority patterns, rep range, rest
+const G={"Balanced athlete":[[],"6–12","2 min"],"Muscle size":[["squat","push","row"],"8–12","2 min"],"V-taper upper body":[["pull","row","pike"],"8–12","2 min"],"Legs and glutes":[["squat","lunge","bridge"],"8–12","2 min"],"Max strength":[["squat","push","pull","row"],"4–6","3 min"],"Lean and fit":[["core","lunge"],"10–15","90 s"]};
+const Q=[["goal","Which physique or goal?",Object.keys(G)],["exp","Training experience",["Under 6 months","6 months or more"]],["days","Days per week",["2","3","4"]],["eq","Equipment",["None","Pull-up bar and low bar","Full gym"]],["age","Age",["13–17","18–64","65+"]],["pain","Pain or injury now?",["None","Shoulder","Knee","Lower back"]],["health","Chest pain, fainting, a heart or other medical condition, pregnancy, or a doctor’s limit on exercise?",["No","Yes"]]];
+
+// ============================================================
+// SUBSTITUTION ENGINE
+// ============================================================
+const TIER={beginner:0,trained:1};
+const EQUIPMENT={
+  none:new Set(["bodyweight","step","towel","wall"]),
+  bar:new Set(["bodyweight","step","towel","wall","pullup_bar","low_bar"]),
+  gym:new Set(["bodyweight","step","towel","wall","pullup_bar","low_bar","dumbbell","barbell","bench","cable","machine","rack"])
+};
+const ownedFor=eq=>EQUIPMENT[["none","bar","gym"][eq]];
+const CATALOG={
+  squat:[
+    {name:"Barbell back squat",need:["barbell","rack"],tier:"trained",avoid:["knee"]},
+    {name:"Goblet squat",need:["dumbbell"],tier:"beginner",avoid:["knee"]},
+    {name:"Tempo squat (4 s down)",need:[],tier:"trained",avoid:["knee"]},
+    {name:"Bodyweight squat",need:[],tier:"beginner",avoid:["knee"]},
+    {name:"Box squat to a chair",need:["step"],tier:"beginner",avoid:[]}
+  ],
+  push:[
+    {name:"Barbell bench press",need:["barbell","bench"],tier:"trained",avoid:["shoulder"]},
+    {name:"Dumbbell bench press",need:["dumbbell","bench"],tier:"beginner",avoid:["shoulder"]},
+    {name:"Decline push-up",need:[],tier:"trained",avoid:["shoulder"]},
+    {name:"Push-up",need:[],tier:"beginner",avoid:["shoulder"]},
+    {name:"Incline push-up",need:["step"],tier:"beginner",avoid:[]}
+  ],
+  row:[
+    {name:"Chest-supported row",need:["dumbbell","bench"],tier:"trained",avoid:[]},
+    {name:"Seated cable row",need:["cable"],tier:"beginner",avoid:[]},
+    {name:"Inverted row, feet forward",need:["low_bar"],tier:"trained",avoid:[]},
+    {name:"Inverted row, knees bent",need:["low_bar"],tier:"beginner",avoid:[]},
+    {name:"Towel row",need:["towel"],tier:"beginner",avoid:[]}
+  ],
+  pull:[
+    {name:"Pull-up",need:["pullup_bar"],tier:"trained",avoid:["shoulder"]},
+    {name:"Negative chin-up",need:["pullup_bar"],tier:"beginner",avoid:["shoulder"]},
+    {name:"Doorframe towel lat pull",need:["towel"],tier:"beginner",avoid:[]}
+  ],
+  bridge:[
+    {name:"Barbell Romanian deadlift",need:["barbell"],tier:"trained",avoid:["lower back"]},
+    {name:"Dumbbell Romanian deadlift",need:["dumbbell"],tier:"beginner",avoid:["lower back"]},
+    {name:"Hamstring slide",need:["towel"],tier:"trained",avoid:[]},
+    {name:"Glute bridge",need:[],tier:"beginner",avoid:[]}
+  ],
+  lunge:[
+    {name:"Dumbbell split squat",need:["dumbbell"],tier:"beginner",avoid:["knee"]},
+    {name:"Bulgarian split squat",need:["step"],tier:"trained",avoid:["knee"]},
+    {name:"Supported split squat",need:["wall"],tier:"beginner",avoid:["knee"]},
+    {name:"Step-back lunge",need:[],tier:"beginner",avoid:["knee"]}
+  ],
+  pike:[
+    {name:"Standing overhead press",need:["barbell"],tier:"trained",avoid:["shoulder"]},
+    {name:"Seated dumbbell press",need:["dumbbell"],tier:"beginner",avoid:["shoulder"]},
+    {name:"Pike push-up",need:[],tier:"trained",avoid:["shoulder"]},
+    {name:"Bent-knee pike push-up",need:["step"],tier:"beginner",avoid:[]}
+  ],
+  core:[
+    {name:"Cable crunch",need:["cable"],tier:"trained",avoid:[]},
+    {name:"Hanging knee raise",need:["pullup_bar"],tier:"trained",avoid:[]},
+    {name:"Hollow body hold",need:[],tier:"trained",avoid:[]},
+    {name:"Tucked hollow hold",need:[],tier:"beginner",avoid:[]},
+    {name:"Dead bug",need:[],tier:"beginner",avoid:["lower back"]}
+  ],
+  lateral:[
+    {name:"Dumbbell lateral raise",need:["dumbbell"],tier:"beginner",avoid:["shoulder"]},
+    {name:"Wall lateral raise",need:["wall"],tier:"beginner",avoid:[]}
+  ],
+  rear:[
+    {name:"Reverse fly",need:["dumbbell"],tier:"beginner",avoid:[]},
+    {name:"Prone Y raise",need:[],tier:"beginner",avoid:[]}
+  ],
+  curl:[
+    {name:"Dumbbell curl",need:["dumbbell"],tier:"beginner",avoid:[]},
+    {name:"Towel curl (self-resist)",need:["towel"],tier:"beginner",avoid:[]}
+  ],
+  tri:[
+    {name:"Cable pushdown",need:["cable"],tier:"beginner",avoid:[]},
+    {name:"Close-grip push-up",need:[],tier:"trained",avoid:["shoulder"]},
+    {name:"Close-grip incline push-up",need:["step"],tier:"beginner",avoid:[]}
+  ],
+  thrust:[
+    {name:"Barbell hip thrust",need:["barbell","bench"],tier:"trained",avoid:["lower back"]},
+    {name:"Dumbbell hip thrust",need:["dumbbell","bench"],tier:"beginner",avoid:["lower back"]},
+    {name:"Single-leg hip thrust",need:["bench"],tier:"trained",avoid:[]},
+    {name:"Elevated glute bridge",need:["step"],tier:"beginner",avoid:[]}
+  ],
+  abduct:[
+    {name:"Cable hip abduction",need:["cable"],tier:"beginner",avoid:[]},
+    {name:"Side-lying leg raise",need:[],tier:"beginner",avoid:[]}
+  ],
+  calf:[
+    {name:"Machine calf raise",need:["machine"],tier:"beginner",avoid:[]},
+    {name:"Single-leg calf raise",need:["step"],tier:"trained",avoid:[]},
+    {name:"Calf raise",need:[],tier:"beginner",avoid:[]}
+  ],
+  stepup:[
+    {name:"Step-up",need:["step"],tier:"beginner",avoid:["knee"]},
+    {name:"March in place",need:[],tier:"beginner",avoid:[]}
+  ]
+};
+function pickExercise(pattern,ctx){
+  const {owned,tier,pain}=ctx;
+  const options=CATALOG[pattern]||[];
+  const equipmentOK=options.filter(o=>o.need.every(n=>owned.has(n))&&TIER[o.tier]<=tier);
+  if(!equipmentOK.length)return null;
+  const painSafe=equipmentOK.filter(o=>!o.avoid.includes(pain));
+  if(!painSafe.length)return null;
+  const best=[...painSafe].sort((a,b)=>TIER[b.tier]-TIER[a.tier])[0];
+  const greedy=equipmentOK[0];
+  const changed=best.name!==greedy.name;
+  return {...best,pattern,substituted:changed,reason:changed?"swapped for pain safety":null};
+}
+
+let S={},save=null,note="",anim=[],done={},day=0,clock;
+const app=document.getElementById("app");
+const el=(t,x,p=app)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;p.append(e);return e};
+const btn=(x,p,f)=>{const b=el("button",x,p);b.onclick=f;return b};
+async function persist(){if(!save||!await save())note="Progress isn’t being saved in this view."}
+function quiz(){
+  anim=[];app.replaceChildren();el("h1","Your assessment");
+  const a={...S.a};
+  Q.forEach(([k,t,o])=>{const f=el("fieldset");el("legend",t,f);o.forEach(v=>{const l=el("label",null,f),i=el("input",null,l);i.type="radio";i.name=k;i.checked=a[k]==v;i.onchange=()=>a[k]=v;l.append(" "+v)})});
+  const m=el("p","");m.setAttribute("role","status");
+  btn("Build my plan",app,()=>{if(Q.some(q=>!a[q[0]])){m.textContent="Answer every question to continue.";return}S.a=a;done={};day=0;S.day=0;persist();plan()}).className="go";
+}
+function plan(){
+  anim=[];app.replaceChildren();const a=S.a;el("h1","Forge Coach");
+  if(a.health=="Yes"){const c=el("div");c.className="card";el("h2","Get cleared first",c);el("p","Please talk to a doctor before starting. Once they’ve said what’s safe, retake the assessment. Chest pain or fainting now needs emergency care.",c);btn("Retake assessment",app,quiz);return}
+  const [top,reps,rest]=G[a.goal],lv=a.exp[0]=="6"?1:0,eq=["None","Pull-up bar and low bar","Full gym"].indexOf(a.eq),teen=a.age=="13–17";
+  el("p",`${a.goal}, ${a.days} days a week. Rest ${rest}. Stop with 1–3 good reps left${teen?", and train with a qualified adult supervising":""}. Add reps first; when every set reaches the top of the range, make it harder.`);
+  if(a.goal=="Lean and fit")el("p","Training builds and keeps muscle; body fat also depends on food, sleep and daily movement.");
+  if(a.pain!="None")el("p",`${a.pain} pain: risky moves are swapped for safer options. Have it assessed, and stop anything that hurts.`);
+  const split=R[a.goal][a.days-2].split("|").map(d=>{const[n,l]=d.split(":");return[n,l.split(" ").map(x=>[x.slice(0,-1),+x.slice(-1)])]});
+  day%=split.length;
+  const tabs=el("div");tabs.className="row";
+  for(let i=0;i<+a.days;i++){const b=btn(`${i+1}. ${split[i][0]}`,tabs,()=>{day=i;done={};plan()});b.setAttribute("aria-pressed",i==day)}
+  el("p","Warm up for 5 minutes, then do an easy set of your first move.");
+  const count=n=>teen?2:lv?n:Math.min(n,3);
+  const ctx={owned:ownedFor(eq),tier:lv,pain:a.pain};
+  function resolveDay(items){const out=[],dropped=[];for(const[k,n]of items){const ex=pickExercise(k,ctx);if(ex)out.push({...ex,sets:count(n)});else dropped.push(AREA[k]||k)}return{exercises:out,dropped}}
+  const week={};
+  split.forEach(d=>resolveDay(d[1]).exercises.forEach(e=>week[AREA[e.pattern]]=(week[AREA[e.pattern]]||0)+e.sets));
+  el("p","Weekly sets: "+Object.entries(week).sort((p,q)=>q[1]-p[1]).map(e=>e.join(" ")).join(", "));
+  if(!eq)el("p","No bar means pulling uses a towel or band, which limits direct lat work and back width.");
+  if(a.goal=="Max strength"&&eq<2)el("p","Top-end strength needs heavy weights. Here, use the hardest version you can control.");
+  const {exercises,dropped}=resolveDay(split[day][1]);
+  if(dropped.length)el("p",`Couldn’t safely fill: ${[...new Set(dropped)].join(", ")}. Consider adding equipment or clearing this with a professional.`);
+  const swapped=exercises.filter(e=>e.substituted);
+  if(swapped.length)el("p","Adjusted for your pain: "+swapped.map(e=>e.name).join(", ")+".");
+  exercises.forEach(({name,pattern:k,sets,substituted,reason})=>{
+    const c=el("div");c.className="card";el("h2",name,c);
+    if(substituted)el("p",`Swapped for a safer option (${reason}).`,c);
+    el("p",`${sets} sets of ${k=="core"?"controlled reps or a 20–40 s hold":k=="stepup"?"30–45 seconds":["lateral","rear","curl","tri","abduct","calf"].includes(k)?"10–20 reps":reps+" reps"}${["lunge","abduct"].includes(k)?" per leg":""}`,c);
+    const s=el("canvas",null,c);s.width=640;s.height=400;s.setAttribute("role","img");s.setAttribute("aria-label","3D "+k+" animation. Swipe sideways to rotate.");
+    const item={s,k,yaw:.6,p:(P[k]||[]).map(p=>p.split(" ").map(q=>q.split(",").map(Number)))};let x=null;
+    s.onpointerdown=e=>{x=e.clientX;s.setPointerCapture(e.pointerId)};
+    s.onpointermove=e=>{if(x!=null){item.yaw+=(e.clientX-x)/80;x=e.clientX}};
+    s.onpointerup=s.onpointercancel=()=>x=null;
+    if(P[k])anim.push(item);else s.replaceWith(Object.assign(document.createElement("p"),{textContent:"No animation for this move yet."}));
+    if(!gl)el("p","3D view isn’t available on this device.",c);
+    el("p",X[k][1],c);if(P[k])el("p","Red = main muscles working.",c);const r=el("div",null,c);r.className="sets";
+    for(let i=0;i<sets;i++){const key=k+i,b=btn("Set "+(i+1),r,()=>{done[key]=!done[key];b.setAttribute("aria-pressed",done[key])});b.setAttribute("aria-pressed",!!done[key])}
+  });
+  const t=btn("Start rest timer",app,()=>{clearInterval(clock);const end=Date.now()+parseInt(rest)*(rest.endsWith("min")?60000:1000);clock=setInterval(()=>{const l=Math.ceil((end-Date.now())/1000);t.textContent=l>0?`Resting ${l} s`:"Go! Start rest timer";if(l<=0)clearInterval(clock)},250)});
+  t.style.width="100%";
+  const row=el("div");row.className="row";row.style.marginTop="8px";
+  const m=el("p",note||`Workouts logged: ${S.n||0}`);m.setAttribute("role","status");
+  btn("Finish workout",row,()=>{if(!Object.values(done).some(Boolean)){m.textContent="Tick at least one set first.";return}S.n=(S.n||0)+1;done={};day=(day+1)%a.days;S.day=day;persist();plan()}).className="go";
+  btn("Retake assessment",row,quiz);
+}
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+// one shared WebGL renderer, copied into each card (phones limit 3D contexts)
+let gl=null,scene,cam,body,bar,parts=[],head,muscles=[],mats;
+const WORK={squat:"thigh glute",push:"pec delt arm",pike:"delt arm trap",row:"lat trap arm",pull:"lat arm",bridge:"glute thigh",lunge:"thigh glute",core:"abs"};
+try{
+  gl=new THREE.WebGLRenderer({antialias:true,alpha:true});gl.setSize(640,400,false);
+  scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(35,1.6,.1,50);cam.position.set(0,2.4,6.2);cam.lookAt(0,1.2,0);
+  scene.add(new THREE.HemisphereLight(0xffffff,0x777b80,.85));const sun=new THREE.DirectionalLight(0xffffff,.65);sun.position.set(2,4,3);scene.add(sun);const rim=new THREE.DirectionalLight(0xffffff,.35);rim.position.set(-3,2,-3);scene.add(rim);
+  body=new THREE.Group();scene.add(body);body.add(new THREE.GridHelper(4,8,0xcfd2d0,0xcfd2d0));
+  const skin=new THREE.MeshStandardMaterial({color:0xa4a9ad,roughness:.7}),hot=new THREE.MeshStandardMaterial({color:0xe9806f,emissive:0x5c140c,roughness:.6}),dark=new THREE.MeshStandardMaterial({color:0x969ba0,roughness:.75});mats={skin,hot};
+  const ball=(r,m)=>{const o=new THREE.Mesh(new THREE.SphereGeometry(r,20,14),m);body.add(o);return o};
+  const lathe=(pts,r,m)=>{const o=new THREE.Mesh(new THREE.LatheGeometry(pts.map(([w,y])=>new THREE.Vector2(w*r,y)),24),m);body.add(o);return o};
+  const arm=[[0,-.5],[.75,-.45],[1.1,-.22],[1.2,0],[.85,.25],[.6,.45],[0,.5]];
+  const limb=(a,b,za,zb,r,tag,pts=arm)=>parts.push({a,b,za,zb,tag,o:lathe(pts,r,skin),j:ball(r*.62,dark)});
+  head=ball(.17,skin);head.scale.y=1.2;limb(1,0,0,0,.09);
+  limb(4,1,0,0,.19,"",[[0,-.52],[.85,-.45],[.72,-.18],[.9,.05],[1.25,.3],[1.05,.47],[0,.52]]);parts[1].o.scale.z=1.4;
+  for(const z of [-1,1]){limb(1,2,z*.33,z*.37,.095,"arm");limb(2,3,z*.37,z*.35,.075);limb(4,z<0?5:7,z*.14,z*.19,.14,"thigh");limb(z<0?5:7,z<0?6:8,z*.19,z*.19,.095)}
+  // muscle bellies: tag, joint, along torso, toward front, side, size
+  const M=(tag,at,u,f,z,sx,sy,sz)=>{const o=ball(1,skin);o.scale.set(sx,sy,sz);muscles.push({tag,at,u,f,z,o})};
+  for(const z of [-1,1]){M("pec",1,-.2,.15,z*.12,.09,.12,.14);M("delt",1,-.03,0,z*.32,.13,.15,.12);M("trap",1,.02,-.09,z*.11,.09,.15,.12);M("lat",1,-.38,-.11,z*.17,.1,.24,.11);M("glute",4,.03,-.11,z*.1,.13,.15,.11);for(const u of [.13,.27,.41])M("abs",4,u,.13,z*.06,.055,.065,.058);M("end",3,0,0,z*.35,.07,.08,.06);M("end",z<0?6:8,0,0,z*.19,.15,.055,.075)}
+  bar=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,1.6,10),dark);bar.rotation.x=Math.PI/2;body.add(bar);
+}catch(e){gl=null}
+const up=gl&&new THREE.Vector3(0,1,0);
+// keyframes [hip, shoulder, hand, foot]: first = start, second = end of lowering
+const K={squat:[[100,88,100,39,104,92,100,155],[74,122,100,78,148,80,100,155]],push:[[0,0,64,104,60,155,175,152],[0,0,55,138,60,155,175,152]],pike:[[132,88,92,121,50,155,150,155],[111,98,72,133,50,155,150,155]],row:[[0,0,76,85,58,60,175,155],[0,0,61,114,58,60,175,155]],pull:[[104,88,90,38,100,15,102,150],[100,120,100,68,100,15,98,182]],bridge:[[97,124,52,150,104,155,140,155],[104,150,52,150,104,155,140,155]],lunge:[[100,91,100,39,102,93,125,155],[100,116,102,64,104,118,125,155]],core:[[105,152,55,138,9,118,170,132],[105,152,56,135,10,115,170,129]]};
+// bend direction hints: elbow, knee
+const H={squat:[[118,90],[170,110]],push:[[110,110],[120,200]],pike:[[120,125],[160,90]],row:[[110,150],[120,200]],pull:[[140,50],[140,120]],bridge:[[80,175],[120,60]],lunge:[[60,80],[180,120]],core:[[30,110],[140,110]]};
+const mix=(a,b,t)=>a+(b-a)*t;
+const toward=(a,b,l)=>{const d=Math.hypot(b[0]-a[0],b[1]-a[1]);return[a[0]+(b[0]-a[0])*l/d,a[1]+(b[1]-a[1])*l/d]};
+function ik(a,c,l1,l2,h){
+  const dx=c[0]-a[0],dy=c[1]-a[1],r=Math.hypot(dx,dy),d=Math.max(1,Math.min(r,l1+l2)),x=(l1*l1-l2*l2+d*d)/(2*d),y=Math.sqrt(Math.max(0,l1*l1-x*x)),ux=dx/r,uy=dy/r;
+  const o=[1,-1].map(s=>[a[0]+ux*x-s*uy*y,a[1]+uy*x+s*ux*y]),q=p=>Math.hypot(p[0]-h[0],p[1]-h[1]);
+  return q(o[0])<q(o[1])?o[0]:o[1];
+}
+function joints(k,t){
+  const v=K[k][0].map((n,i)=>mix(n,K[k][1][i],t));
+  let hip=[v[0],v[1]],sh=[v[2],v[3]];const hand=[v[4],v[5]],foot=[v[6],v[7]];
+  if(k=="push"||k=="row"){sh=toward(foot,sh,121);hip=toward(foot,sh,69)}
+  else if(k=="pull"||k=="bridge")hip=toward(sh,hip,52);
+  else sh=toward(hip,sh,52);
+  const f2=k=="lunge"?[68,150]:foot,knee=ik(hip,foot,35,34,H[k][1]),knee2=k=="lunge"?ik(hip,f2,35,34,[90,200]):knee;
+  return[toward(sh,[2*sh[0]-hip[0],2*sh[1]-hip[1]],20),sh,ik(sh,hand,27,27,H[k][0]),hand,hip,knee,foot,knee2,f2];
+}
+// 2 s lowering, short pause, 1 s lifting, short pause
+function tempo(now){const s=now/1000%3.8,e=x=>(1-Math.cos(Math.PI*x))/2;return s<2?e(s/2):s<2.4?1:s<3.4?1-e(s-2.4):0}
+function frame(now){
+  const t=still?0:(1-Math.cos(now/650))/2;
+  if(gl)for(const {s,k,yaw,p:[a,b]} of anim){
+    const r=s.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)continue;
+    const J=joints(k=="thrust"?"bridge":k,still?0:tempo(now)).map(p=>[(p[0]-100)/50,(155-p[1])/50]);
+    const V=(i,z)=>new THREE.Vector3(J[i][0],J[i][1],z);
+    for(const q of parts){const A=V(q.a,q.za),d=V(q.b,q.zb).sub(A),len=d.length();q.o.position.copy(A).addScaledVector(d,.5);q.o.scale.y=len;q.o.quaternion.setFromUnitVectors(up,d.normalize());q.j.position.copy(V(q.b,q.zb))}
+    head.position.copy(V(0,0));
+    const hot=WORK[k=="thrust"?"bridge":k].split(" "),mat=tag=>hot.includes(tag)?mats.hot:mats.skin;
+    for(const q of parts)q.o.material=mat(q.tag);
+    const u=V(1,0).sub(V(4,0)).normalize(),F=new THREE.Vector3(u.y,-u.x,0).multiplyScalar(k=="push"||k=="pike"?-1:1);
+    for(const m of muscles){m.o.position.copy(V(m.at,m.z)).addScaledVector(u,m.u).addScaledVector(F,m.f);if(m.tag!="end")m.o.quaternion.setFromUnitVectors(up,u);m.o.material=mat(m.tag)}
+    bar.visible=k=="pull"||k=="row";bar.position.copy(V(3,0));
+    body.rotation.y=yaw;gl.render(scene,cam);
+    const g=s.getContext("2d");g.clearRect(0,0,640,400);g.drawImage(gl.domElement,0,0);
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+(async()=>{
+  try{
+    const db=await window.claude?.use("db"),u=await window.claude?.use("user"),id=await u?.id();
+    if(db&&id){const ref=db.doc("data/users/"+id+"/coach/state"),snap=await ref.get();if(snap.exists)S=JSON.parse(snap.data().json);
+      let q=Promise.resolve();save=()=>{const json=JSON.stringify(S);return q=q.then(()=>ref.set({json})).then(()=>true,()=>false)}}
+    else note="Progress isn’t being saved in this view.";
+  }catch(e){note="Couldn’t load saved progress; nothing will be overwritten."}
+  day=S.day||0;
+  S.a?plan():quiz();
+})();
+</script></body></html>
