@@ -1,181 +1,318 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f2f2f7">
 <title>Forge Coach</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Forge Coach">
+<meta name="theme-color" content="#b3360f">
 <style>
-:root{--bg:#f2f2f7;--card:#fff;--ink:#16181d;--mut:#626773;--acc:#b43b18;--on:#fff;--line:#e4e5e9;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#000;--card:#1c1c1e;--ink:#f5f5f7;--mut:#a7a9b0;--acc:#ff936b;--on:#261008;--line:#343438;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#000;--card:#1c1c1e;--ink:#f5f5f7;--mut:#a7a9b0;--acc:#ff936b;--on:#261008;--line:#343438;color-scheme:dark}:root[data-theme=light]{color-scheme:light}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,system-ui,sans-serif}body{overflow-x:hidden}main{width:min(100%,520px);margin:0 auto;padding:18px 16px 28px}h1{font-size:clamp(29px,8vw,35px);line-height:1.1;letter-spacing:-1.2px;margin:0 0 8px}h2{font-size:19px;line-height:1.25;margin:0;font-weight:700}h3{font-size:15px;margin:0 0 5px}p{margin:7px 0;color:var(--mut)}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:1.1px;font-weight:750;color:var(--acc);margin:0 0 5px}.card,fieldset{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:17px;padding:14px;margin:11px 0;box-shadow:0 2px 10px #00000008}fieldset{padding-top:11px}legend{font-weight:700;padding:0 4px;max-width:100%;white-space:normal}.choice{display:flex;align-items:center;gap:10px;padding:9px 2px;min-height:42px;color:var(--ink)}.choice input{width:18px;height:18px;flex:none;accent-color:var(--acc)}button{font:650 15px/1.2 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:10px 13px;background:var(--card);color:var(--ink);cursor:pointer;max-width:100%;overflow-wrap:anywhere}button:focus-visible,input:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 45%,transparent);outline-offset:2px}.go,.selected{background:var(--acc);border-color:var(--acc);color:var(--on)}button:disabled{opacity:.45;cursor:not-allowed}.row{display:flex;gap:7px;flex-wrap:wrap;min-width:0}.row>*{flex:1 1 0;min-width:0}.tabs button{font-size:13px;padding:8px 5px;min-width:0}.tabs button[aria-pressed=true]{background:var(--acc);color:var(--on);border-color:var(--acc)}.summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.stat{background:var(--bg);border-radius:12px;padding:10px;min-width:0}.stat strong{display:block;font-size:21px}.stat span{font-size:12px;color:var(--mut)}.weekly{overflow-wrap:anywhere;line-height:1.5}.exercise-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.exercise-head h2{min-width:0;overflow-wrap:anywhere}.tag{font-size:11px;font-weight:700;color:var(--acc);background:color-mix(in srgb,var(--acc) 11%,transparent);padding:5px 8px;border-radius:99px;white-space:nowrap}.demo{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;touch-action:pan-y;background:radial-gradient(ellipse at 50% 35%,#fff,#e7e9e8);border-radius:12px;margin:10px 0}.cue{color:var(--ink);font-size:14px}.muted{font-size:13px;color:var(--mut)}.sets{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.sets button{min-width:70px;font-size:13px;padding:8px}.sets button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on)}.timer{width:100%;margin:8px 0}.status{min-height:22px;font-size:13px}.pill{display:inline-block;border-radius:99px;padding:4px 8px;background:var(--bg);font-size:12px;color:var(--mut)}.footer{margin-top:15px}.warning{border-left:4px solid var(--acc)}.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.topline button{font-size:12px;min-height:36px;padding:7px 10px}.brand{font-weight:800;letter-spacing:-.4px}.small{font-size:12px;color:var(--mut)}
-@media(max-width:360px){main{padding:12px 10px 24px}.card,fieldset{padding:11px}.tabs{gap:4px}.tabs button{font-size:11px;padding:7px 3px}.summary{gap:6px}.stat{padding:8px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
-</style>
-</head>
-<body><main id="app"><p>Loading Forge Coach…</p></main>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+:root{--bg:#f2f2f7;--card:#fff;--ink:#16181d;--mut:#60646d;--acc:#b3360f;--on:#fff;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#000;--card:#1c1c1e;--ink:#f4f4f6;--mut:#a5a8b0;--acc:#ff8a5c;--on:#220900;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#000;--card:#1c1c1e;--ink:#f4f4f6;--mut:#a5a8b0;--acc:#ff8a5c;--on:#220900;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,system-ui,sans-serif}
+main{max-width:500px;margin:auto;padding:16px}
+h1{font-size:34px;margin:0 0 8px}h2{font-size:20px;margin:0}
+p{margin:6px 0;color:var(--mut)}
+.card,fieldset{background:var(--card);border:0;border-radius:14px;padding:14px;margin:10px 0}
+legend{font-weight:600;float:left;width:100%;margin-bottom:8px}
+label{display:block;padding:8px 0;clear:both}
+button{font:600 16px -apple-system,system-ui,sans-serif;min-height:44px;border:0;border-radius:10px;padding:8px 14px;background:var(--card);color:var(--ink)}
+.go,[aria-pressed=true]{background:var(--acc);color:var(--on)}
+.sets button{border:1px solid var(--mut);margin:4px 6px 0 0}.sets [aria-pressed=true]{border-color:var(--acc)}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}
+canvas{display:block;width:100%;aspect-ratio:8/5;touch-action:pan-y;background:radial-gradient(#fbfbfa,#e4e6e4);border-radius:10px}
+input{accent-color:var(--acc)}.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}.cal button{padding:0;font-size:14px;background:none}.cal [aria-pressed=true]{background:var(--acc)}textarea{width:100%;font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--mut);border-radius:8px;padding:8px;margin:8px 0}
+</style></head><body><main id="app"><p>Loading…</p></main>
 <script>
-/*
- FORGE COACH — ENGINE OVERHAUL
- - Replaced scattered exercise/animation tables with one EXERCISES registry.
- - Rebuilt motion generation around named movement patterns, bilateral joint chains,
-   interpolated rep phases, and per-exercise muscle/cue metadata.
- - Rebuilt the 3D rig with articulated shoulders, elbows, hips, knees, ankles and feet.
- - Kept one shared WebGL renderer; card canvases are 2D display surfaces, not contexts.
- - Added a readable 2D pose fallback when WebGL/Three.js is unavailable.
- - Reworked plan selection, equipment/pain filters, nonblank-name validation and set caps.
- - Added explicit rest seconds, accessible timer announcements and reduced-motion pose.
- - Hardened assessment validation and optional cloud storage; no saved data is deleted.
- - Preserved assessment → plan → workout tabs, set tracking, rest timer and themes.
-*/
-'use strict';
-const $=id=>document.getElementById(id);
-const app=$('app');
-const make=(tag,text,parent=app)=>{const node=document.createElement(tag);if(text!==undefined&&text!==null)node.textContent=String(text);parent.append(node);return node};
-const button=(text,parent,action)=>{const node=make('button',text,parent);node.type='button';node.addEventListener('click',action);return node};
-const reducedMotion=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches??false;
-let answers={},state={},saveState=null,storageNote='',activeDay=0,completed={},timerId=null,animationItems=[],renderer=null,scene=null,camera=null,rig=null,lastFrame=0,rafId=0;
-
-// All exercise-facing information lives here. A move cannot be added without its cue,
-// area, pattern, muscle targets and equipment/pain metadata being explicit.
-const EXERCISES={
- squat:{names:[['Bodyweight squat','Bodyweight squat','Goblet squat'],['Tempo squat','Tempo squat','Barbell back squat']],pattern:'squat',area:'Quads and glutes',muscles:['quads','glutes'],cue:'Keep your whole foot planted. Let your knees follow your toes. Stand by driving the floor away.',equipment:'any',avoid:['Knee','Lower back']},
- push:{names:[['Incline push-up','Incline push-up','Dumbbell bench press'],['Decline push-up','Dips','Barbell bench press']],pattern:'push',area:'Chest and triceps',muscles:['chest','triceps'],cue:'Keep your ribs steady. Lower with control, then press without flaring your elbows.',equipment:'any',avoid:['Shoulder']},
- pike:{names:[['Bent-knee pike push-up','Bent-knee pike push-up','Seated dumbbell press'],['Pike push-up','Pike push-up','Standing overhead press']],pattern:'pike',area:'Shoulders',muscles:['shoulders','triceps'],cue:'Brace your middle. Press up without arching your lower back.',equipment:'any',avoid:['Shoulder']},
- row:{names:[['Towel row','Inverted row, knees bent','Seated cable row'],['Slow towel row','Inverted row, feet forward','Chest-supported row']],pattern:'row',area:'Upper back',muscles:['upperBack','biceps'],cue:'Pull your elbows toward your hips. Keep your trunk still and lower slowly.',equipment:'any',avoid:[]},
- pull:{names:[[null,'Negative chin-up','Lat pulldown'],[null,'Pull-up','Pull-up or pulldown']],pattern:'pull',area:'Lats',muscles:['lats','biceps'],cue:'Start with long arms. Draw your elbows down toward your ribs without swinging.',equipment:'bar',avoid:['Shoulder']},
- bridge:{names:[['Glute bridge','Glute bridge','Dumbbell Romanian deadlift'],['Hamstring slide','Hamstring slide','Barbell Romanian deadlift']],pattern:'bridge',area:'Glutes and hamstrings',muscles:['glutes','hamstrings'],cue:'Move from your hips. Keep your back neutral and squeeze your glutes at the top.',equipment:'any',avoid:['Lower back']},
- lunge:{names:[['Supported split squat','Supported split squat','Dumbbell split squat'],['Bulgarian split squat','Bulgarian split squat','Bulgarian split squat']],pattern:'lunge',area:'Quads and glutes',muscles:['quads','glutes'],cue:'Use a comfortable stance. Lower under control and keep the front knee aligned with your foot.',equipment:'any',avoid:['Knee']},
- core:{names:[['Tucked hollow hold','Tucked hollow hold','Dead bug'],['Hollow body hold','Hollow body hold','Cable crunch']],pattern:'core',area:'Core',muscles:['core'],cue:'Keep your ribs down and breathe. Shorten the lever if your lower back lifts.',equipment:'any',avoid:[]},
- lateral:{names:[['Backpack lateral raise','Backpack lateral raise','Dumbbell lateral raise'],['Backpack lateral raise','Backpack lateral raise','Dumbbell lateral raise']],pattern:'lateral',area:'Shoulders',muscles:['shoulders'],cue:'Lift your arms out to the sides to a comfortable height. Do not swing.',equipment:'any',avoid:['Shoulder']},
- rear:{names:[['Prone Y raise','Prone Y raise','Reverse fly'],['Prone Y raise','Prone Y raise','Reverse fly']],pattern:'rear',area:'Upper back',muscles:['upperBack','shoulders'],cue:'Reach out with soft elbows. Keep your neck relaxed and avoid shrugging.',equipment:'any',avoid:['Shoulder']},
- curl:{names:[['Backpack curl','Backpack curl','Dumbbell curl'],['Backpack curl','Backpack curl','Dumbbell curl']],pattern:'curl',area:'Biceps',muscles:['biceps'],cue:'Keep your elbows near your sides. Curl smoothly and lower for control.',equipment:'any',avoid:[]},
- tri:{names:[['Close-grip incline push-up','Close-grip incline push-up','Cable pushdown'],['Close-grip push-up','Close-grip push-up','Cable pushdown']],pattern:'tri',area:'Triceps',muscles:['triceps'],cue:'Keep your elbows close to your body. Use a range you can control.',equipment:'any',avoid:['Shoulder']},
- thrust:{names:[['Elevated glute bridge','Elevated glute bridge','Dumbbell hip thrust'],['Single-leg hip thrust','Single-leg hip thrust','Barbell hip thrust']],pattern:'thrust',area:'Glutes',muscles:['glutes','hamstrings'],cue:'Keep your chin gently tucked. Drive through your feet and finish with your hips, not your back.',equipment:'any',avoid:['Lower back']},
- abduct:{names:[['Side-lying leg raise','Side-lying leg raise','Cable hip abduction'],['Side-lying leg raise','Side-lying leg raise','Cable hip abduction']],pattern:'abduct',area:'Glutes',muscles:['glutes'],cue:'Keep your hips stacked. Lift without rolling your trunk backward.',equipment:'any',avoid:[]},
- calf:{names:[['Calf raise','Calf raise','Machine calf raise'],['Calf raise','Calf raise','Machine calf raise']],pattern:'calf',area:'Calves',muscles:['calves'],cue:'Rise smoothly onto your toes. Pause briefly, then lower with control.',equipment:'any',avoid:[]},
- stepup:{names:[['Low step-up','Low step-up','Step-up'],['Low step-up','Low step-up','Step-up']],pattern:'stepup',area:'Quads and glutes',muscles:['quads','glutes'],cue:'Use a stable low step. Move slowly and keep your knee aligned with your foot.',equipment:'any',avoid:['Knee']}
-};
-const GOALS={
- 'Balanced athlete':{reps:'6–12',rest:120},
- 'Muscle size':{reps:'8–12',rest:120},
- 'V-taper upper body':{reps:'8–12',rest:120},
- 'Legs and glutes':{reps:'8–12',rest:120},
- 'Max strength':{reps:'4–6',rest:180},
- 'Lean and fit':{reps:'10–15',rest:90}
-};
-const ROUTINES={
- 'Balanced athlete':[
-  'Upper:push4 row4 pike3 pull3|Lower:squat4 bridge3 lunge3 core3',
-  'Upper:push3 row3 pike3 pull3|Lower:squat4 bridge3 calf2 core3|Mixed:lunge3 push3 row3 thrust2',
-  'Upper A:push3 row3 pike3 pull3|Lower A:squat4 bridge3 calf2 core3|Upper B:pull3 push3 row3 lateral2|Lower B:lunge3 thrust3 squat2 core3'],
- 'Muscle size':[
-  'Upper:push4 row4 pike3 pull3 curl2 tri2|Lower:squat4 bridge4 lunge3 calf3 core3',
-  'Chest and back:push4 row4 pull3 rear3|Legs:squat4 bridge4 lunge3 calf3|Shoulders and arms:pike4 lateral3 pull3 curl3 tri3',
-  'Upper A:push4 row4 pike3 curl2 tri2|Lower A:squat4 bridge3 lunge2 calf3|Upper B:pull4 push3 row3 lateral3|Lower B:lunge3 thrust3 squat3 calf3 core3'],
- 'V-taper upper body':[
-  'Width:pull4 lateral4 push3 squat2 core3|Back and shoulders:row4 pull3 pike3 rear3 bridge2',
-  'Back width:pull4 row3 lateral3 curl2|Shoulders and chest:pike3 push3 lateral4 tri2|Back and legs:pull3 row3 squat3 bridge3 core2',
-  'Width:pull4 pike3 lateral4 curl2|Legs and core:squat3 bridge3 calf2 core3|Back:row4 pull4 rear3 push3|Shoulders and chest:pike3 push3 lateral4 tri2'],
- 'Legs and glutes':[
-  'Glutes:squat4 thrust4 abduct3 push2 row2|Legs:bridge4 lunge4 calf3 pike2 pull2 core2',
-  'Glutes:thrust4 lunge3 abduct3|Upper:push3 row3 pike2 pull2 core2|Quads and hams:squat4 bridge4 lunge3 calf3',
-  'Glutes:thrust4 lunge3 abduct3 calf2|Upper:push3 row3 pike2 core3|Quads:squat4 lunge3 thrust3 calf3|Hams and upper:bridge4 abduct3 row3 push2'],
- 'Max strength':[
-  'Squat and bench:squat5 push5 row4 core2|Hinge and press:bridge5 pike4 pull5 lunge2',
-  'Squat:squat5 lunge3 core3|Press:push5 pike4 tri2|Pull and hinge:bridge4 pull5 row4',
-  'Squat:squat5 bridge3 core3|Bench:push5 row4 tri3|Hinge:bridge5 lunge3 calf2|Press and pull:pike5 pull4 curl2'],
- 'Lean and fit':[
-  'Circuit A:squat3 push3 row3 core3 stepup3|Circuit B:bridge3 lunge3 pike3 pull3 core3',
-  'Upper:push3 row3 pike2 pull2|Lower:squat3 bridge3 lunge3|Conditioning:stepup4 core4 push2 row2',
-  'Upper A:push3 row3 pike3 core3|Lower A:squat3 lunge3 stepup3 calf2|Upper B:pull3 push3 row3 tri2|Lower B:bridge3 thrust3 stepup3 core3']
-};
-const QUESTIONS=[
- ['goal','Which physique or goal?',Object.keys(GOALS)],
- ['exp','Training experience',['Under 6 months','6 months or more']],
- ['days','Days per week',['2','3','4']],
- ['eq','Equipment',['None','Pull-up bar and low bar','Full gym']],
- ['age','Age range',['13–17','18–64','65+']],
- ['pain','Pain or injury now?',['None','Shoulder','Knee','Lower back']],
- ['health','Chest pain, fainting, a heart or other medical condition, pregnancy, or a doctor’s limit on exercise?',['No','Yes']]
-];
-const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
-function setCap(experience,age){if(age==='13–17')return experience==='trained'?3:2;if(age==='65+')return experience==='trained'?3:2;return experience==='trained'?5:3}
-function setsFor(base,experience,age){return Math.min(base,setCap(experience,age))}
-function parseRoutine(goal,days){const raw=ROUTINES[goal]?.[Number(days)-2];if(!raw)return[];return raw.split('|').map(section=>{const cut=section.indexOf(':');const label=section.slice(0,cut),moves=section.slice(cut+1).trim().split(/\s+/).map(token=>{const match=token.match(/^([a-z]+)(\d+)$/);return match?{key:match[1],sets:Number(match[2])}:null}).filter(Boolean);return{label,moves}})}
-function validAssessment(a){return QUESTIONS.every(([key])=>typeof a[key]==='string'&&a[key].length>0)}
-function available(key,a){const exercise=EXERCISES[key];if(!exercise)return false;if(exercise.names.every(level=>level.every(name=>!name)))return false;if(exercise.equipment==='bar'&&a.eq==='None')return false;if(exercise.avoid.includes(a.pain))return false;return true}
-function exerciseName(key,a){const e=EXERCISES[key],level=a.exp==='6 months or more'?1:0,equipment=a.eq==='Full gym'?2:a.eq==='Pull-up bar and low bar'?1:0;return e?.names[level]?.[equipment]||e?.names[0]?.[0]||''}
-function weeklyTotals(days,a){const totals={};days.forEach(day=>day.moves.filter(m=>available(m.key,a)).forEach(move=>{const area=EXERCISES[move.key].area,sets=setsFor(move.sets,a.exp==='6 months or more'?'trained':'new',a.age);totals[area]=(totals[area]||0)+sets}));return totals}
-
-function renderAssessment(){stopTimer();animationItems=[];app.replaceChildren();make('div','FORGE COACH',app).className='eyebrow';make('h1','Your training profile');make('p','Answer each question. Your plan will use your equipment, experience and current limitations.');
- const form=make('form',null);form.noValidate=true;
- QUESTIONS.forEach(([key,title,options])=>{const field=make('fieldset',null,form);const legend=make('legend',title,field);legend.id='q-'+key;options.forEach(value=>{const label=make('label',null,field);label.className='choice';const input=make('input',null,label);input.type='radio';input.name=key;input.value=value;input.checked=answers[key]===value;input.addEventListener('change',()=>{answers[key]=value;field.querySelectorAll('input').forEach(item=>item.setAttribute('aria-invalid','false'));if(key==='pain'||key==='health')error.textContent=''});label.append(document.createTextNode(value))})});
- const error=make('p','',form);error.className='status';error.setAttribute('role','alert');error.dataset.error='true';const submit=make('button','Build my plan',form);submit.className='go';submit.style.width='100%';submit.addEventListener('click',event=>{event.preventDefault();const current={...answers};if(!validAssessment(current)){error.textContent='Answer every question before building your plan.';const missing=QUESTIONS.find(([key])=>!current[key]);form.querySelector(`[name="${missing[0]}"]`)?.focus();return}if(current.health==='Yes'){state={...state,a:current};renderPlan();return}state={...state,a:current,day:0,logged:state.logged||0};activeDay=0;completed={};persist();renderPlan()});
- const saved=make('p',storageNote||'Your answers stay in this session unless secure app storage is available.');saved.className='small status';
+// poses: head, shoulder, elbow, hand, hip, knee, foot (side view)
+const P={
+squat:["100,25 100,45 118,62 138,55 100,95 100,125 100,155","112,65 100,82 125,88 150,80 72,120 112,122 100,155"],
+push:["47,88 60,100 60,127 60,155 115,120 145,135 175,152","47,128 60,138 85,132 60,155 115,145 145,150 175,155"],
+pike:["68,105 75,90 62,122 50,155 115,45 140,100 165,155","52,138 70,122 80,145 50,155 115,60 140,108 165,155"],
+row:["42,108 58,112 58,85 58,60 112,132 142,144 175,155","45,68 60,75 88,85 58,60 112,108 142,132 175,155"],
+pull:["112,55 100,65 100,40 100,15 100,115 104,142 100,168","112,20 98,35 122,45 100,15 102,85 108,112 102,140"],
+bridge:["35,148 52,150 72,155 92,155 100,152 128,115 140,155","35,148 52,150 72,155 92,155 100,120 138,112 140,155"],
+lunge:["95,30 95,50 95,75 95,98 95,100 122,125 130,155","95,60 95,80 95,105 95,128 95,128 130,125 130,155"],
+core:["42,140 58,148 45,135 25,128 105,152 140,150 175,148","42,122 58,132 40,115 22,105 105,152 138,132 172,118"]};
+// pattern: [name per equipment: none, bar, gym] x [new, trained], cue
+const X={
+squat:[[["Bodyweight squat","Bodyweight squat","Goblet squat"],["Tempo squat (4 s down)","Tempo squat (4 s down)","Barbell back squat"]],"Whole foot down, knees track over toes, chest and hips rise together."],
+push:[[["Incline push-up","Incline push-up","Dumbbell bench press"],["Decline push-up","Dips","Barbell bench press"]],"Elbows angled back, ribs down. Lower with control, then press fully."],
+pike:[[["Bent-knee pike push-up","Bent-knee pike push-up","Seated dumbbell press"],["Pike push-up","Pike push-up","Standing overhead press"]],"Press in line with your head without arching your lower back."],
+row:[[["Towel row","Inverted row, knees bent","Seated cable row"],["Slow towel row (hard squeeze)","Inverted row, feet forward","Chest-supported row"]],"Drive elbows back and keep your trunk still."],
+pull:[[["","Negative chin-up","Lat pulldown"],["","Pull-up","Pull-up or pulldown"]],"Start from straight arms, shoulders away from ears, elbows to ribs."],
+bridge:[[["Glute bridge","Glute bridge","Dumbbell Romanian deadlift"],["Hamstring slide","Hamstring slide","Barbell Romanian deadlift"]],"Move from the hips with a neutral back. Squeeze glutes at the top."],
+lunge:[[["Supported split squat","Supported split squat","Dumbbell split squat"],["Bulgarian split squat","Bulgarian split squat","Bulgarian split squat"]],"Most weight on the front foot, knee following the toes."],
+core:[[["Tucked hollow hold","Tucked hollow hold","Dead bug"],["Hollow body hold","Hanging knee raise","Cable crunch"]],"Ribs down, lower back controlled, keep breathing."]};
+// extra moves: [beginner names, trained names] per equipment
+const add=(k,a,b,cue)=>X[k]=[[a,b||a],cue];
+add("lateral",["Backpack lateral raise","Backpack lateral raise","Dumbbell lateral raise"],0,"Raise out to the side to shoulder height without swinging.");
+add("rear",["Prone Y raise","Prone Y raise","Reverse fly"],0,"Small weight or none. Move from the shoulders, neck relaxed.");
+add("curl",["Backpack curl","Backpack curl","Dumbbell curl"],0,"Elbows by your sides, lower slowly.");
+add("tri",["Close-grip incline push-up","Close-grip incline push-up","Cable pushdown"],["Close-grip push-up","Close-grip push-up","Cable pushdown"],"Keep elbows close and straighten them fully.");
+add("thrust",["Elevated glute bridge","Elevated glute bridge","Dumbbell hip thrust"],["Single-leg hip thrust","Single-leg hip thrust","Barbell hip thrust"],"Chin tucked, drive through your feet, squeeze at the top.");
+add("abduct",["Side-lying leg raise","Side-lying leg raise","Cable or machine hip abduction"],0,"Keep hips stacked and lift without rolling back.");
+add("calf",["Calf raise","Calf raise","Machine calf raise"],["Single-leg calf raise","Single-leg calf raise","Machine calf raise"],"Full stretch at the bottom, pause at the top.");
+add("stepup",["Step-up","Step-up","Step-up"],0,"Use a stable step. Keep a pace where you can still speak a few words.");
+P.thrust=P.bridge;
+const AREA={push:"Chest",pike:"Shoulders",lateral:"Shoulders",rear:"Upper back",row:"Upper back",pull:"Lats",curl:"Biceps",tri:"Triceps",squat:"Quads",lunge:"Quads",bridge:"Glutes/hams",thrust:"Glutes/hams",abduct:"Glutes/hams",calf:"Calves",core:"Core",stepup:"Conditioning"};
+// routines for 2 | 3 | 4 days; number = sets
+const R={
+"Balanced athlete":["Upper:push4 row4 pike3 pull3|Lower:squat4 bridge3 lunge3 core3","Upper:push3 row3 pike3 pull3|Lower:squat4 bridge3 calf2 core3|Mixed:lunge3 push3 row3 thrust2","Upper A:push3 row3 pike3 pull3|Lower A:squat4 bridge3 calf2 core3|Upper B:pull3 push3 row3 lateral2|Lower B:lunge3 thrust3 squat2 core3"],
+"Muscle size":["Upper:push4 row4 pike3 pull3 curl2 tri2|Lower:squat4 bridge4 lunge3 calf3 core3","Chest and back:push4 row4 pull3 rear3|Legs:squat4 bridge4 lunge3 calf3|Shoulders and arms:pike4 lateral3 pull3 curl3 tri3","Upper A:push4 row4 pike3 curl2 tri2|Lower A:squat4 bridge3 lunge2 calf3|Upper B:pull4 push3 row3 lateral3|Lower B:lunge3 thrust3 squat3 calf3 core3"],
+"V-taper upper body":["Width:pull4 lateral4 push3 squat2 core3|Back and shoulders:row4 pull3 pike3 rear3 bridge2","Back width:pull4 row3 lateral3 curl2|Shoulders and chest:pike3 push3 lateral4 tri2|Back and legs:pull3 row3 squat3 bridge3 core2","Width:pull4 pike3 lateral4 curl2|Legs and core:squat3 bridge3 calf2 core3|Back:row4 pull4 rear3 push3|Shoulders and chest:pike3 push3 lateral4 tri2"],
+"Legs and glutes":["Glutes:squat4 thrust4 abduct3 push2 row2|Legs:bridge4 lunge4 calf3 pike2 pull2 core2","Glutes:thrust4 lunge3 abduct3|Upper:push3 row3 pike2 pull2 core2|Quads and hams:squat4 bridge4 lunge3 calf3","Glutes:thrust4 lunge3 abduct3 calf2|Upper:push3 row3 pike2 core3|Quads:squat4 lunge3 thrust3 calf3|Hams and upper:bridge4 abduct3 row3 push2"],
+"Max strength":["Squat and bench:squat5 push5 row4 core2|Hinge and press:bridge5 pike4 pull5 lunge2","Squat:squat5 lunge3 core3|Press:push5 pike4 tri2|Pull and hinge:bridge4 pull5 row4","Squat:squat5 bridge3 core3|Bench:push5 row4 tri3|Hinge:bridge5 lunge3 calf2|Press and pull:pike5 pull4 curl2"],
+"Lean and fit":["Circuit A:squat3 push3 row3 core3 stepup3|Circuit B:bridge3 lunge3 pike3 pull3 core3","Upper:push3 row3 pike2 pull2|Lower:squat3 bridge3 lunge3|Conditioning:stepup4 core4 push2 row2","Upper A:push3 row3 pike3 core3|Lower A:squat3 lunge3 stepup3 calf2|Upper B:pull3 push3 row3 tri2|Lower B:bridge3 thrust3 stepup3 core3"]};
+// goal: priority patterns, rep range, rest
+const G={"Balanced athlete":[[],"6–12","2 min"],"Muscle size":[["squat","push","row"],"8–12","2 min"],"V-taper upper body":[["pull","row","pike"],"8–12","2 min"],"Legs and glutes":[["squat","lunge","bridge"],"8–12","2 min"],"Max strength":[["squat","push","pull","row"],"4–6","3 min"],"Lean and fit":[["core","lunge"],"10–15","90 s"]};
+const Q=[["goal","Which physique or goal?",Object.keys(G)],["exp","Training experience",["Under 6 months","6 months or more"]],["days","Days per week",["2","3","4"]],["time","Time per session",["30 min","45 min","60+ min"]],["eq","Equipment (None = just floor, a wall, chair, towel and backpack)",["None","Pull-up bar and low bar","Full gym"]],["age","Age",["13–17","18–64","65+"]],["pain","Pain or injury now?",["None","Shoulder","Knee","Lower back"]],["health","Chest pain, fainting, a heart or other medical condition, pregnancy, or a doctor’s limit on exercise?",["No","Yes"]]];
+let GEAR=0,S={},save=null,note="",anim=[],done={},day=0,clock,sel,sample=null,chat=[];
+const app=document.getElementById("app");
+const el=(t,x,p=app)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;p.append(e);return e};
+const btn=(x,p,f)=>{const b=el("button",x,p);b.onclick=f;return b};
+function backupUI(){
+  const c=el("div");c.className="card";el("h2","Your data",c);el("p","Progress is saved in this browser only. Download a backup before clearing browser data or changing phone.",c);
+  const r=el("div",null,c);r.className="row";const i=document.createElement("input");i.type="file";i.accept=".json";i.hidden=true;
+  btn("Download backup",r,()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:"application/json"}));a.download="forge-coach-backup.json";a.click()});
+  i.onchange=async()=>{try{const d=JSON.parse(await i.files[0].text());if(!d.a)throw 0;S=d;await persist();note="Backup restored.";plan()}catch(e){note="That file isn’t a valid backup.";plan()}};
+  c.append(i);btn("Restore backup",r,()=>i.click());
 }
-function renderHealthGate(){app.replaceChildren();make('div','FORGE COACH',app).className='eyebrow';make('h1','Get cleared first');const card=make('section',null);card.className='card warning';make('h2','Pause before training',card);make('p','Please talk with a qualified health professional before starting. Ask what activity is safe for you. If you have chest pain or fainting now, seek urgent medical care.',card);button('Retake assessment',app,renderAssessment).className='go'}
-function renderPlan(){stopTimer();animationItems=[];const a=state.a;if(!a||!validAssessment(a)){renderAssessment();return}if(a.health==='Yes'){renderHealthGate();return}const days=parseRoutine(a.goal,a.days);if(!days.length){renderAssessment();return}activeDay=clamp(Number(state.day)||0,0,days.length-1);app.replaceChildren();
- const top=make('div',null);top.className='topline';make('div','FORGE COACH',top).className='brand';const theme=button(document.documentElement.dataset.theme==='dark'?'Light appearance':'Dark appearance',top,()=>{const dark=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=dark?'dark':'light';theme.textContent=dark?'Light appearance':'Dark appearance'});theme.setAttribute('aria-label','Toggle color theme');
- make('h1',a.goal);make('p',`${a.days} training days per week · ${a.exp} · ${a.eq}`);
- const goal=GOALS[a.goal];make('p',`Target ${goal.reps} reps. Rest ${formatTime(goal.rest)} between sets. Finish each set with good form and a few comfortable reps left. Add reps before adding difficulty.`);
- if(a.age==='13–17')make('p','Use manageable loads, focus on technique, and train with a qualified adult who can supervise. Avoid max-effort lifting.');
- if(a.goal==='Lean and fit')make('p','Build fitness with steady training, sleep and regular meals. You do not need extreme diets or exhausting workouts.');
- if(a.pain!=='None'){const warning=make('section',null);warning.className='card warning';make('h3',`${a.pain} limitation` ,warning);make('p','Exercises that commonly load this area are removed. Stop any movement that causes pain. Get persistent or worsening pain checked.',warning)}
- const tabs=make('div',null);tabs.className='row tabs';tabs.setAttribute('role','group');tabs.setAttribute('aria-label','Workout days');days.forEach((day,index)=>{const tab=button(`${index+1}. ${day.label}`,tabs,()=>{activeDay=index;state.day=index;completed={};renderPlan()});tab.setAttribute('aria-pressed',String(index===activeDay))});
- const totals=weeklyTotals(days,a),totalSets=Object.values(totals).reduce((sum,value)=>sum+value,0);const summary=make('div',null);summary.className='summary';[[days.length,'Days / week'],[totalSets,'Weekly work sets']].forEach(([value,label])=>{const stat=make('div',null,summary);stat.className='stat';make('strong',value,stat);make('span',label,stat)});
- const weekly=make('section',null);weekly.className='card weekly';make('h3','Weekly set distribution',weekly);const summaryText=Object.entries(totals).sort((a,b)=>b[1]-a[1]).map(([area,value])=>`${area}: ${value}`).join(' · ')||'No exercises available for these answers.';make('p',summaryText,weekly);
- if(a.eq==='None')make('p','No pull-up bar: direct vertical pulling is unavailable, so the plan does not include pull-ups or pulldowns. Rows still train your upper back.',app);
- make('h2',days[activeDay].label);make('p','Warm up for 5 minutes. Start with an easy set. Rest as needed between exercises.');
- const dayMoves=days[activeDay].moves.filter(move=>available(move.key,a)&&exerciseName(move.key,a).trim());
- if(!dayMoves.length){const empty=make('section',null);empty.className='card';make('p','No exercises match this day and your current restrictions. Retake the assessment or choose another training day.',empty)}
- dayMoves.forEach(move=>renderExercise(move,a,goal,app));
- const timer=button('Start rest timer',app,()=>startTimer(goal.rest,timer));timer.className='go timer';timer.setAttribute('aria-live','polite');timer.setAttribute('aria-atomic','true');timer.setAttribute('role','status');
- const footer=make('div',null);footer.className='row footer';const status=make('p',storageNote||`Workouts logged: ${state.logged||0}`,footer);status.className='status';status.setAttribute('role','status');button('Finish workout',footer,()=>{if(!Object.values(completed).some(Boolean)){status.textContent='Tick at least one set first.';return}state.logged=(state.logged||0)+1;state.day=(activeDay+1)%days.length;activeDay=state.day;completed={};persist();renderPlan()}).className='go';button('Retake assessment',footer,renderAssessment);
+async function persist(){if(!save||!await save())note="Progress isn’t being saved in this view."}
+function quiz(){
+  anim=[];app.replaceChildren();el("h1","Your assessment");
+  const a={...S.a};
+  Q.forEach(([k,t,o])=>{const f=el("fieldset");el("legend",t,f);o.forEach(v=>{const l=el("label",null,f),i=el("input",null,l);i.type="radio";i.name=k;i.checked=a[k]==v;i.onchange=()=>a[k]=v;l.append(" "+v)})});
+  const m=el("p","");m.setAttribute("role","status");
+  btn("Build my plan",app,()=>{if(Q.some(q=>!a[q[0]])){m.textContent="Answer every question to continue.";return}S.a=a;done={};day=0;S.day=0;persist();plan()}).className="go";
 }
-function renderExercise(move,a,goal,parent){const key=move.key,definition=EXERCISES[key],name=exerciseName(key,a);if(!name.trim())return;const sets=setsFor(move.sets,a.exp==='6 months or more'?'trained':'new',a.age);const card=make('article',null,parent);card.className='card';const head=make('div',null,card);head.className='exercise-head';make('h2',name,head);const tag=make('span',definition.area,head);tag.className='tag';make('p',`${sets} sets · ${key==='core'?'20–40 seconds':key==='stepup'?'30–45 seconds':goal.reps+' reps'}${['lunge','abduct','stepup'].includes(key)?' per side':''}`,card);
- const canvas=make('canvas',null,card);canvas.width=640;canvas.height=400;canvas.className='demo';canvas.setAttribute('role','img');canvas.setAttribute('aria-label',`${name} exercise demonstration`);canvas.dataset.pattern=definition.pattern;const item={canvas,key,yaw:0.18};animationItems.push(item);canvas.addEventListener('pointerdown',event=>{item.pointerX=event.clientX;canvas.setPointerCapture?.(event.pointerId)});canvas.addEventListener('pointermove',event=>{if(item.pointerX!==undefined){item.yaw+=(event.clientX-item.pointerX)/180;item.pointerX=event.clientX}});canvas.addEventListener('pointerup',()=>{item.pointerX=undefined});canvas.addEventListener('pointercancel',()=>{item.pointerX=undefined});
- if(!renderer){drawFallback(canvas,key,0.35);make('p','Static demonstration: 3D graphics are unavailable on this device.',card)}make('p',definition.cue,card).className='cue';make('p',`Main areas: ${definition.area}.`,card).className='muted';const tracking=make('div',null,card);tracking.className='sets';for(let i=0;i<sets;i++){const storageKey=`${activeDay}:${key}:${i}`;const setButton=button(`Set ${i+1}`,tracking,()=>{completed[storageKey]=!completed[storageKey];setButton.setAttribute('aria-pressed',String(!!completed[storageKey]))});setButton.setAttribute('aria-pressed',String(!!completed[storageKey]))}}
-function formatTime(seconds){return seconds%60===0?`${seconds/60} min`:`${seconds} s`}
-function startTimer(seconds,buttonNode){stopTimer();const end=Date.now()+seconds*1000;const update=()=>{const left=Math.max(0,Math.ceil((end-Date.now())/1000));buttonNode.textContent=left?`Resting · ${formatTime(left)}`:'Rest complete · Start timer';if(left===0)stopTimer(false)};update();timerId=setInterval(update,250)}
-function stopTimer(){if(timerId!==null){clearInterval(timerId);timerId=null}}
-function persist(){if(typeof saveState!=='function'){storageNote='Storage unavailable. Your workout still works, but progress stays in this session.';return}try{Promise.resolve(saveState(state)).then(ok=>{if(!ok)storageNote='Progress could not be saved. Your current session is still available.'}).catch(()=>{storageNote='Progress could not be saved. Your current session is still available.'})}catch(error){storageNote='Progress could not be saved. Your current session is still available.'}}
-
-// Motion engine: a normalized articulated skeleton. The same pose solver drives
-// every exercise, while each pattern supplies distinct motion and bilateral targets.
-const V=(x,y,z=0)=>({x,y,z});
-function solvePose(pattern,t){const s=Math.sin(Math.PI*t),hipBase=1.05,shoulderBase=1.75;let hip=V(0,hipBase),shoulder=V(0,shoulderBase),leftFoot=V(-.2,.12,.16),rightFoot=V(.2,.12,-.16),leftHand,rightHand,leftKnee,rightKnee,leftElbow,rightElbow,head=V(0,2.05);
- let armY=1.48,handX=.68,elbowX=.42;
- switch(pattern){
- case'squat':hip.y=hipBase-.38*s;leftKnee=V(-.38,.57+.12*s,.16);rightKnee=V(.38,.57+.12*s,-.16);leftHand=V(-.42,armY-.18*s,.3);rightHand=V(.42,armY-.18*s,-.3);leftElbow=V(-.38,1.38-.12*s,.25);rightElbow=V(.38,1.38-.12*s,-.25);break;
- case'push':hip=V(-.05,.78);shoulder=V(-.12,1.05);head=V(-.18,1.17);leftFoot=V(.92,.12,.16);rightFoot=V(.92,.12,-.16);leftKnee=V(.48,.38,.16);rightKnee=V(.48,.38,-.16);leftHand=V(-.52,.35+.25*s,.28);rightHand=V(-.52,.35+.25*s,-.28);leftElbow=V(-.05,.48+.1*s,.25);rightElbow=V(-.05,.48+.1*s,-.25);break;
- case'pike':hip=V(-.12,1.4-.08*s);shoulder=V(-.42,1.05-.12*s);head=V(-.52,.91-.12*s);leftFoot=V(.75,.12,.16);rightFoot=V(.75,.12,-.16);leftKnee=V(.45,.5,.16);rightKnee=V(.45,.5,-.16);leftHand=V(-.62,.28+.12*s,.28);rightHand=V(-.62,.28+.12*s,-.28);leftElbow=V(-.52,.62+.06*s,.25);rightElbow=V(-.52,.62+.06*s,-.25);break;
- case'row':leftHand=V(-.35,1.05+.32*s,.32);rightHand=V(-.35,1.05+.32*s,-.32);leftElbow=V(-.5,1.15+.15*s,.25);rightElbow=V(-.5,1.15+.15*s,-.25);leftFoot=V(.72,.12,.16);rightFoot=V(.72,.12,-.16);hip=V(.05,1.0);shoulder=V(-.05,1.48);head=V(-.05,1.75);leftKnee=V(.42,.56,.16);rightKnee=V(.42,.56,-.16);break;
- case'pull':hip=V(.05,.98);shoulder=V(0,1.48+.25*s);head=V(0,1.83+.25*s);leftFoot=V(.08,.08,.18);rightFoot=V(.24,.08,-.18);leftKnee=V(-.18,.45,.18);rightKnee=V(.36,.45,-.18);leftHand=V(-.52,2.25,.28);rightHand=V(.52,2.25,-.28);leftElbow=V(-.48,1.85-.22*s,.25);rightElbow=V(.48,1.85-.22*s,-.25);break;
- case'bridge':case'thrust':hip=V(0,.65+.38*s);shoulder=V(-.5,.58);head=V(-.78,.62);leftFoot=V(.62,.12,.16);rightFoot=V(.62,.12,-.16);leftKnee=V(.38,.52,.16);rightKnee=V(.38,.52,-.16);leftHand=V(-.4,.28,.3);rightHand=V(-.4,.28,-.3);leftElbow=V(-.55,.34,.28);rightElbow=V(-.55,.34,-.28);break;
- case'lunge':hip=V(-.02,hipBase-.2*s);leftFoot=V(-.55,.12,.2);rightFoot=V(.62,.12,-.2);leftKnee=V(-.42,.54+.15*s,.2);rightKnee=V(.36,.7-.12*s,-.2);leftHand=V(-.36,1.45,.3);rightHand=V(.36,1.45,-.3);leftElbow=V(-.34,1.22,.28);rightElbow=V(.34,1.22,-.28);break;
- case'core':hip=V(0,.7);shoulder=V(-.55,.85);head=V(-.8,1.0);leftFoot=V(.35,.4+.18*s,.16);rightFoot=V(.55,.4+.18*s,-.16);leftKnee=V(.18,.5+.1*s,.16);rightKnee=V(.32,.5+.1*s,-.16);leftHand=V(-.9,.85,.28);rightHand=V(-.9,.85,-.28);leftElbow=V(-.75,.7,.25);rightElbow=V(-.75,.7,-.25);break;
- case'lateral':leftHand=V(-.65,1.5+.48*s,.3);rightHand=V(.65,1.5+.48*s,-.3);leftElbow=V(-.45,1.45+.28*s,.25);rightElbow=V(.45,1.45+.28*s,-.25);leftKnee=V(-.18,.58,.16);rightKnee=V(.18,.58,-.16);break;
- case'rear':leftHand=V(-.78,1.72+.15*s,.3);rightHand=V(.78,1.72+.15*s,-.3);leftElbow=V(-.42,1.68+.08*s,.25);rightElbow=V(.42,1.68+.08*s,-.25);leftKnee=V(-.18,.58,.16);rightKnee=V(.18,.58,-.16);break;
- case'curl':leftHand=V(-.42,1.15+.48*s,.3);rightHand=V(.42,1.15+.48*s,-.3);leftElbow=V(-.3,1.15,.25);rightElbow=V(.3,1.15,-.25);leftKnee=V(-.18,.58,.16);rightKnee=V(.18,.58,-.16);break;
- case'tri':leftHand=V(-.52,1.12+.38*s,.3);rightHand=V(.52,1.12+.38*s,-.3);leftElbow=V(-.38,1.18,.25);rightElbow=V(.38,1.18,-.25);leftKnee=V(-.18,.58,.16);rightKnee=V(.18,.58,-.16);break;
- case'abduct':hip=V(0,.95);shoulder=V(-.05,1.45);leftFoot=V(-.18,.12,.16);rightFoot=V(.18,.12,-.16);leftKnee=V(-.18,.55,.16);rightKnee=V(.18,.55,-.16);leftHand=V(-.42,1.38,.3);rightHand=V(.42,1.38,-.3);leftElbow=V(-.32,1.25,.25);rightElbow=V(.32,1.25,-.25);rightFoot.x=.18+.5*s;rightKnee.x=.18+.25*s;break;
- case'calf':hip=V(0,hipBase+.12*s);leftFoot=V(-.2,.12+.16*s,.16);rightFoot=V(.2,.12+.16*s,-.16);leftKnee=V(-.2,.58+.08*s,.16);rightKnee=V(.2,.58+.08*s,-.16);leftHand=V(-.42,1.48,.3);rightHand=V(.42,1.48,-.3);leftElbow=V(-.32,1.28,.25);rightElbow=V(.32,1.28,-.25);break;
- case'stepup':hip=V(0,hipBase+.12*s);leftFoot=V(-.25,.12,.16);rightFoot=V(.42,.12+.18*s,-.16);leftKnee=V(-.25,.58,.16);rightKnee=V(.34,.72+.12*s,-.16);leftHand=V(-.42,1.48,.3);rightHand=V(.42,1.48,-.3);leftElbow=V(-.32,1.28,.25);rightElbow=V(.32,1.28,-.25);break;
- }
- if(!leftHand){leftHand=V(-handX,armY,.3);rightHand=V(handX,armY,-.3)}if(!leftElbow){leftElbow=V(-elbowX,1.38,.25);rightElbow=V(elbowX,1.38,-.25)}if(!leftKnee){leftKnee=V(-.2,.58,.16);rightKnee=V(.2,.58,-.16)}
- return{hip,shoulder,head,leftHand,rightHand,leftElbow,rightElbow,leftKnee,rightKnee,leftFoot,rightFoot};
+function plan(){
+  anim=[];app.replaceChildren();const a=S.a;el("h1","Forge Coach");
+  if(a.health=="Yes"){const c=el("div");c.className="card";el("h2","Get cleared first",c);el("p","Please talk to a doctor before starting. Once they’ve said what’s safe, retake the assessment. Chest pain or fainting now needs emergency care.",c);btn("Retake assessment",app,quiz);return}
+  const [top,reps,rest]=G[a.goal],lv=a.exp[0]=="6"?1:0,eq=["None","Pull-up bar and low bar","Full gym"].indexOf(a.eq),teen=a.age=="13–17";
+  el("p",`${a.goal}, ${a.days} days a week. Rest ${rest}. Stop with 1–3 good reps left${teen?", and train with a qualified adult supervising":""}. Add reps first; when every set reaches the top of the range, make it harder.`);
+  if(a.goal=="Lean and fit")el("p","Training builds and keeps muscle; body fat also depends on food, sleep and daily movement.");
+  if(a.pain!="None")el("p",`${a.pain} pain: moves that commonly load it are removed. Have it assessed, and stop anything that hurts.`);
+  const split=R[a.goal][a.days-2].split("|").map(d=>{const[n,l]=d.split(":");return[n,l.split(" ").map(x=>[x.slice(0,-1),+x.slice(-1)])]});
+  GEAR=eq;const WD={2:[1,4],3:[1,3,5],4:[1,2,4,5]}[a.days],iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),noon=(y,m,d)=>new Date(y,m,d,12);
+  const now=new Date(),today=iso(noon(now.getFullYear(),now.getMonth(),now.getDate()));S.log=S.log||{};S.start=S.start||today;
+  sel=sel||today;const sd=new Date(sel+"T12:00"),st=new Date(S.start+"T12:00");st.setDate(st.getDate()-(st.getDay()+6)%7);
+  const wk=Math.floor(Math.round((sd-st)/864e5)/7),easy=wk>=0&&wk%4==3;
+  day=sel<S.start?-1:WD.indexOf(sd.getDay());
+  const cal=el("div");cal.className="card";const nav=el("div",null,cal);nav.className="row";
+  const move=n=>{const d=noon(sd.getFullYear(),sd.getMonth()+n,1);sel=iso(d);done={};plan()};
+  btn("‹",nav,()=>move(-1)).setAttribute("aria-label","Previous month");el("h2",sd.toLocaleDateString(undefined,{month:"long",year:"numeric"}),nav);btn("›",nav,()=>move(1)).setAttribute("aria-label","Next month");
+  const grid=el("div",null,cal);grid.className="cal";"MTWTFSS".split("").forEach(x=>el("span",x,grid));
+  const y=sd.getFullYear(),mo=sd.getMonth(),pad=(noon(y,mo,1).getDay()+6)%7;for(let i=0;i<pad;i++)el("span","",grid);
+  for(let n=1;n<=new Date(y,mo+1,0).getDate();n++){const d=noon(y,mo,n),key=iso(d),w=WD.indexOf(d.getDay()),b=btn(n+(key in S.log?" ✓":w>=0&&key>=S.start?" •":""),grid,()=>{sel=key;done={};plan()});b.setAttribute("aria-pressed",key==sel);if(key==today)b.style.outline="2px solid var(--acc)";b.setAttribute("aria-label",d.toDateString()+(w>=0?", training day":", rest day"))}
+  el("p","• planned  ✓ done. Every 4th week is easier.",cal);
+  el("h2",day<0?"Rest day":split[day][0]);
+  el("p",day<0?"Recover: walk, stretch lightly, sleep well.":`Week ${wk+1}${easy?": easier week, one set less":""}`);
+  el("p","Warm up for 5 minutes, then do an easy set of your first move.");
+  const skip={Shoulder:["pike","pull","push","lateral","rear","tri"],Knee:["lunge","squat","stepup"],"Lower back":["bridge","squat","thrust"],None:[]}[a.pain];
+  const ok=([k])=>!skip.includes(k)&&!(k=="pull"&&!eq),count=n=>teen?2:lv?n:Math.min(n,3),week={};
+  // session length drives the plan: estimate minutes (warm-up + sets x (rest + effort)) and drop the lowest-priority exercises until it fits
+  const budget={"30 min":30,"60+ min":70}[a.time]||45,rs=parseInt(rest)*(rest.endsWith("min")?60:1),est=l=>5+l.reduce((t,[,n])=>t+Math.max(1,count(n)-(easy?1:0)),0)*(rs+40)/60;
+  const fit=l=>{l=l.filter(ok);while(l.length>2&&est(l)>budget)l=l.slice(0,-1);return l};
+  split.forEach(d=>fit(d[1]).forEach(([k,n])=>week[AREA[k]]=(week[AREA[k]]||0)+count(n)));
+  el("p","Weekly sets: "+Object.entries(week).sort((p,q)=>q[1]-p[1]).map(e=>e.join(" ")).join(", "));
+  if(!eq)el("p","Without a pull-up bar there’s no direct lat pull, which limits back width and pulling strength.");
+  if(a.goal=="Max strength"&&eq<2)el("p","Top-end strength needs heavy weights. Here, use the hardest version you can control.");
+  if(day>=0)el("p","About "+Math.round(est(fit(split[day][1])))+" min including warm-up.");
+  fit(day<0?[]:split[day][1]).forEach(([k,n])=>{
+    const name=X[k][0][teen?0:lv][eq],sets=Math.max(1,count(n)-(easy?1:0)),c=el("div");c.className="card";el("h2",name,c);
+    el("p",`${sets} sets of ${k=="core"?"controlled reps or a 20–40 s hold":k=="stepup"?"30–45 seconds":["lateral","rear","curl","tri","abduct","calf"].includes(k)?"10–20 reps":reps+" reps"}${["lunge","abduct"].includes(k)?" per leg":""}`,c);
+    const s=el("canvas",null,c);s.width=384;s.height=240;s.setAttribute("role","img");s.setAttribute("aria-label","3D "+k+" animation. Swipe sideways to rotate.");
+    const id=NAMES[c.querySelector("h2").textContent],item={s,k,id,yaw:M[id]?.y??.5};let x=null;
+    s.onpointerdown=e=>{x=e.clientX;s.setPointerCapture(e.pointerId)};
+    s.onpointermove=e=>{if(x!=null){item.yaw+=(e.clientX-x)/80;x=e.clientX}};
+    s.onpointerup=s.onpointercancel=()=>x=null;
+    anim.push(item);
+    if(!gl)el("p","3D view isn’t available on this device.",c);
+    el("p",X[k][1],c);if(P[k])el("p","Red = main muscles working.",c);const r=el("div",null,c);r.className="sets";
+    for(let i=0;i<sets;i++){const key=k+i,b=btn("Set "+(i+1),r,()=>{done[key]=!done[key];b.setAttribute("aria-pressed",done[key])});b.setAttribute("aria-pressed",!!done[key])}
+  });
+  const t=btn("Start rest timer",app,()=>{clearInterval(clock);const end=Date.now()+parseInt(rest)*(rest.endsWith("min")?60000:1000);clock=setInterval(()=>{const l=Math.ceil((end-Date.now())/1000);t.textContent=l>0?`Resting ${l} s`:"Go! Start rest timer";if(l<=0)clearInterval(clock)},250)});
+  t.style.width="100%";
+  if(sample){const c=el("div");c.className="card";el("h2","Ask your coach",c);
+    const box=el("textarea",null,c);box.rows=3;box.placeholder="Swap an exercise, fix my form, what if I miss a day?";box.setAttribute("aria-label","Question for your coach");
+    const out=el("p",null,c);out.style.whiteSpace="pre-wrap";out.textContent=chat.length?chat[chat.length-1].content:"";
+    const go=btn("Ask",c,async()=>{const q=box.value.trim();if(!q)return;go.disabled=true;out.textContent="Thinking…";
+      const info="You are an evidence-based strength coach inside an app. Be brief, plain text. You cannot diagnose; for pain or warning signs send them to a professional. No calorie targets or weight-loss rates. If unsure, say so. You cannot edit the app.\nProfile: "+JSON.stringify(a)+"\nRoutine: "+R[a.goal][a.days-2]+"\nWorkouts done: "+(S.n||0)+"\nQuestion: ";
+      try{const r=await sample([...chat,{role:"user",content:info+q}],{cache:false,onText:({text})=>out.textContent=text});chat.push({role:"user",content:q},{role:"assistant",content:r.text});chat=chat.slice(-6);out.textContent=r.text;box.value=""}
+      catch(e){out.textContent="The coach couldn’t answer. Try again in a moment."}go.disabled=false});go.className="go"}
+  const row=el("div");row.className="row";row.style.marginTop="8px";
+  const m=el("p",note||`Workouts logged: ${S.n||0}`);m.setAttribute("role","status");
+  if(day>=0&&sel<=today)btn("Finish workout",row,()=>{if(!Object.values(done).some(Boolean)){m.textContent="Tick at least one set first.";return}if(!(sel in S.log))S.n=(S.n||0)+1;S.log[sel]=day;done={};persist();plan()}).className="go";
+  btn("Retake assessment",row,quiz);backupUI();
 }
-const segments=[['torso','hip','shoulder'],['neck','shoulder','head'],['leftUpperArm','shoulder','leftElbow'],['leftForearm','leftElbow','leftHand'],['rightUpperArm','shoulder','rightElbow'],['rightForearm','rightElbow','rightHand'],['leftThigh','hip','leftKnee'],['leftShin','leftKnee','leftFoot'],['rightThigh','hip','rightKnee'],['rightShin','rightKnee','rightFoot']];
-function makeSegment(radius,material){const mesh=new THREE.Mesh(new THREE.CylinderGeometry(radius*.72,radius,1,12),material);scene.add(mesh);return mesh}
-function init3D(){try{if(!window.THREE)return false;renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));renderer.setSize(640,400,false);renderer.setClearColor(0x000000,0);scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(35,1.6,.1,30);camera.position.set(0,1.25,6.2);camera.lookAt(0,1.15,0);scene.add(new THREE.HemisphereLight(0xffffff,0x858a91,1));const keyLight=new THREE.DirectionalLight(0xffffff,.8);keyLight.position.set(2,4,4);scene.add(keyLight);const floor=new THREE.GridHelper(4,12,0xc9cdcc,0xdfe1e0);floor.position.y=0;scene.add(floor);const normal=new THREE.MeshStandardMaterial({color:0x8d969d,roughness:.65}),accent=new THREE.MeshStandardMaterial({color:0xe36d4e,roughness:.55,emissive:0x351008}),jointMat=new THREE.MeshStandardMaterial({color:0x737c84,roughness:.7});const nodes={};['hip','shoulder','head','leftHand','rightHand','leftElbow','rightElbow','leftKnee','rightKnee','leftFoot','rightFoot'].forEach(name=>{const radius=name==='head'?.14:name.includes('Foot')?.075:.065;const mesh=new THREE.Mesh(new THREE.SphereGeometry(radius,16,12),jointMat);scene.add(mesh);nodes[name]=mesh});const bones={};segments.forEach(([name])=>bones[name]=makeSegment(name==='torso'?.095:.055,normal));const head=nodes.head;head.scale.set(.9,1.15,.9);const muscleMarkers=[];['chest','upperBack','lats','shoulders','biceps','triceps','quads','glutes','hamstrings','calves','core'].forEach(name=>{const marker=new THREE.Mesh(new THREE.SphereGeometry(.105,12,10),accent);marker.visible=false;scene.add(marker);muscleMarkers.push({name,mesh:marker})});rig={nodes,bones,normal,accent,jointMat,muscleMarkers};return true}catch(error){renderer?.dispose?.();renderer=null;scene=null;camera=null;rig=null;return false}}
-function setBetween(mesh,a,b){const start=new THREE.Vector3(a.x,a.y,a.z),end=new THREE.Vector3(b.x,b.y,b.z),delta=end.clone().sub(start);mesh.position.copy(start).addScaledVector(delta,.5);mesh.scale.y=Math.max(.001,delta.length());mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),delta.normalize())}
-function draw3D(item,t){const pose=solvePose(EXERCISES[item.key].pattern,t),depth=.18;pose.leftHand.z=depth;pose.leftElbow.z=depth;pose.leftKnee.z=depth;pose.leftFoot.z=depth;pose.rightHand.z=-depth;pose.rightElbow.z=-depth;pose.rightKnee.z=-depth;pose.rightFoot.z=-depth;const nodes=rig.nodes;Object.entries(pose).forEach(([name,point])=>{if(nodes[name])nodes[name].position.set(point.x,point.y,point.z)});segments.forEach(([name,a,b])=>setBetween(rig.bones[name],pose[a],pose[b]));const target=EXERCISES[item.key].muscles;const markerPositions={chest:V(0,1.55,.12),upperBack:V(0,1.52,-.12),lats:V(0,1.28,-.13),shoulders:V(0,1.72,.18),biceps:V(.22,1.42,.2),triceps:V(-.22,1.42,-.2),quads:V(.17,.78,.16),glutes:V(-.1,.98,-.16),hamstrings:V(.17,.68,-.16),calves:V(.2,.35,.16),core:V(0,1.12,.16)};rig.muscleMarkers.forEach(marker=>{marker.mesh.visible=target.includes(marker.name);const p=markerPositions[marker.name];marker.mesh.position.set(p.x,p.y,p.z)});rig.bones.torso.material=target.includes('core')?rig.accent:rig.normal;scene.rotation.y=item.yaw;renderer.render(scene,camera);const ctx=item.canvas.getContext('2d');if(ctx){ctx.clearRect(0,0,640,400);ctx.drawImage(renderer.domElement,0,0,640,400)}}
-function drawFallback(canvas,key,t){const ctx=canvas.getContext('2d');if(!ctx)return;ctx.clearRect(0,0,640,400);const dark=document.documentElement.dataset.theme==='dark';ctx.fillStyle=dark?'#252528':'#eef0ef';ctx.fillRect(0,0,640,400);ctx.strokeStyle='#9aa1a5';ctx.lineWidth=13;ctx.lineCap='round';ctx.lineJoin='round';const pose=solvePose(EXERCISES[key].pattern,t),point=p=>[320+p.x*150,360-p.y*145];const line=(a,b)=>{const A=point(a),B=point(b);ctx.beginPath();ctx.moveTo(...A);ctx.lineTo(...B);ctx.stroke()};segments.forEach(([,a,b])=>line(pose[a],pose[b]));ctx.beginPath();const h=point(pose.head);ctx.arc(h[0],h[1],22,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#b43b18';ctx.font='600 17px system-ui';ctx.fillText('Exercise demonstration',22,34)}
-function renderFrames(now){rafId=requestAnimationFrame(renderFrames);if(!renderer||!animationItems.length)return;if(now-lastFrame<32)return;lastFrame=now;for(const item of animationItems){const rect=item.canvas.getBoundingClientRect();if(rect.bottom<0||rect.top>innerHeight)continue;const t=reducedMotion ? .35 : (Math.sin(now/1050)+1)/2;draw3D(item,t)}}
-async function loadStorage(){try{const db=await window.claude?.use?.('db');const user=await window.claude?.use?.('user');const id=await user?.id?.();if(!db||!id){storageNote='Storage unavailable. Your workout still works, but progress stays in this session.';return}const ref=db.doc('data/users/'+id+'/coach/state');const snap=await ref.get();if(snap?.exists){const json=snap.data()?.json;if(json){const parsed=JSON.parse(json);if(parsed&&typeof parsed==='object'&&!Array.isArray(parsed)){state={...state,...parsed};if(state.a&&typeof state.a==='object')answers={...state.a}}}}saveState=async next=>{try{await ref.set({json:JSON.stringify(next)});return true}catch(error){return false}}}catch(error){saveState=null;storageNote='Saved progress could not be read. Nothing was changed; this session will still work.'}}
-window.addEventListener('pagehide',()=>{if(rafId)cancelAnimationFrame(rafId);stopTimer()});
-(async()=>{init3D();await loadStorage();if(state.a&&validAssessment(state.a)){answers={...state.a};renderPlan()}else renderAssessment();requestAnimationFrame(renderFrames)})();
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+// one shared raymarched body: smooth-blended muscles, copied into each card
+const N=60,WORK={squat:"thigh glute",push:"pec delt arm",pike:"delt arm trap",row:"lat trap arm",pull:"lat arm",bridge:"glute thigh",lunge:"thigh glute",core:"abs",lateral:"delt",rear:"delt trap",curl:"arm",tri:"arm",thrust:"glute",abduct:"glute",calf:"calf",stepup:"thigh glute"};
+let gl=null,cv,U={};
+try{
+  cv=document.createElement("canvas");cv.width=384;cv.height=240;gl=cv.getContext("webgl",{preserveDrawingBuffer:true});
+  const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o};
+  const pr=gl.createProgram();
+  gl.attachShader(pr,sh(35633,"attribute vec2 v;void main(){gl_Position=vec4(v,0.,1.);}"));
+  gl.attachShader(pr,sh(35632,`precision mediump float;uniform vec4 a[60],b[60];uniform float h[60],yaw,cnt;uniform vec3 v;
+  float hot,metal;
+  float map(vec3 p){float d=9.,w=9.;hot=0.;metal=0.;for(int i=0;i<60;i++){if(float(i)>=cnt)break;vec3 pa=p-a[i].xyz,ba=b[i].xyz-a[i].xyz;float t=clamp(dot(pa,ba)/max(dot(ba,ba),1e-4),0.,1.);float e=length(pa-ba*t)-mix(a[i].w,b[i].w,t);
+    if(e<w){w=e;hot=max(h[i],0.);metal=h[i]<0.?1.:0.;}float m=clamp(.5+.5*(d-e)/.045,0.,1.);d=mix(d,e,m)-.045*m*(1.-m);}return d;}
+  vec3 rot(vec3 p){float c=cos(yaw),s=sin(yaw);return vec3(c*p.x-s*p.z,p.y,s*p.x+c*p.z);}
+  void main(){vec2 q=(gl_FragCoord.xy-vec2(192.,120.))/120.;vec3 ro=rot(vec3(0.,v.x,4.6)),rd=rot(normalize(vec3(q*v.y,-1.)));
+    vec3 col=mix(vec3(.89,.9,.89),vec3(.98),gl_FragCoord.y/240.);
+    float f=-ro.y/rd.y;if(f>0.){vec3 g=ro+rd*f;col*=1.-.18*smoothstep(1.6,.2,length(g.xz*vec2(1.,2.)));}
+    vec3 oc=ro-vec3(0.,v.x,0.);float B=dot(oc,rd),D=B*B-dot(oc,oc)+v.z;
+    if(D>0.){float t=-B-sqrt(D);for(int i=0;i<44;i++){vec3 p=ro+rd*t;float d=map(p);if(d<.006){float H=hot,M=metal;vec2 e=vec2(.008,0.);
+      vec3 n=normalize(vec3(map(p+e.xyy)-d,map(p+e.yxy)-d,map(p+e.yyx)-d));
+      float l=.42+.5*max(dot(n,normalize(vec3(.5,.8,.6))),0.)+.12*n.y;float ao=.85+.15*n.y;
+      float fib=.96+.04*sin((p.x+p.z)*150.+p.y*60.);
+      vec3 c=mix(vec3(.66,.68,.7),vec3(.93,.42,.34),H);c=mix(c,vec3(.35),M);col=c*l*ao*fib+pow(1.-max(dot(n,-rd),0.),3.)*.18+H*vec3(.08,0.,0.);break;}t+=d*.9;if(t>8.)break;}}
+    gl_FragColor=vec4(col,1.);}`));
+  gl.linkProgram(pr);if(!gl.getProgramParameter(pr,35714))throw 1;gl.useProgram(pr);
+  gl.bindBuffer(34962,gl.createBuffer());gl.bufferData(34962,new Float32Array([-1,-1,3,-1,-1,3]),35044);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,5126,false,0,0);
+  for(const n of ["a","b","h","yaw","v","cnt"])U[n]=gl.getUniformLocation(pr,n);
+}catch(e){console.log(e);gl=null}
+function build(id,k,t){
+  const A=M[id],v=mixv(A.a,A.b,t),hand=[v[4],v[5]],foot=[v[6],v[7]],hot=(WORK[k]||"").split(" "),out=[];
+  let hip=[v[0],v[1]],sh=[v[2],v[3]];
+  if(A.line){sh=toward(foot,sh,121);hip=toward(foot,sh,69)}else if(A.s)hip=toward(sh,hip,52);else sh=toward(hip,sh,52);
+  const U3=(p,z=0)=>[(p[0]-100)/50,(155-p[1])/50,z/50];
+  const add=(p,q,r,s,tag)=>out.push([p,q,r,s,tag=="m"?-1:hot.includes(tag)?1:0]);
+  const d=[sh[0]-hip[0],sh[1]-hip[1]],len=Math.hypot(...d),u=[d[0]/len,-d[1]/len],fs=A.fs||1,F=[u[1]*fs,-u[0]*fs];
+  const T=(a,f,z)=>{const p=U3(hip);return[p[0]+u[0]*a*1.04+F[0]*f,p[1]+u[1]*a*1.04+F[1]*f,z]};
+  const SH=U3(sh),head=[SH[0]+u[0]*.4,SH[1]+u[1]*.4,0];
+  add(head,[head[0]+u[0]*.07,head[1]+u[1]*.07,0],.12,.145);add(SH,head,.085,.065);
+  add(T(.1,0,0),T(.6,0,0),.15,.125);add(T(.6,0,0),T(.9,0,0),.14,.19);add(T(0,0,-.09),T(0,0,.09),.14,.14);
+  const hands=[];
+  for(const i of [-1,1]){
+    const z=n=>n*i,S=U3(sh,z(15));
+    let H2=reach(sh,i>0&&A.H2?mixv(A.H2[0],A.H2[1],t):hand,53.9),E,H,K,Ft;
+    if(A.d){const dir=toward([0,0,0],mixv(A.d[0],A.d[1],t),54),w=[sh[0]+dir[0],sh[1]+dir[1]];H=U3(w,z(15+dir[2]));E=S.map((n,j)=>(n+H[j])/2)}
+    else{const hz=A.z||17.5;E=U3(ik(sh,H2,27,27,-fs),z(A.z?15:18.5));H=U3(H2,z(hz))}
+    const P=U3(hip,z(6.5));
+    const f=reach(hip,i>0&&A.F2?mixv(A.F2[0],A.F2[1],t):foot,68.9);
+    if(A.L){const dir=toward([0,0,0],i>0?mixv(A.L[0],A.L[1],t):A.L0,69),w=[hip[0]+dir[0],hip[1]+dir[1]];Ft=U3(w,z(6.5+dir[2]));K=P.map((n,j)=>(n+Ft[j])/2)}
+    else{K=U3(ik(hip,f,35,34,fs),z(9));Ft=U3(f,z(9.5))}
+    hands.push(H);
+    const o=(p,n)=>[p[0]+F[0]*n,p[1]+F[1]*n,p[2]],m3=(p,q,n)=>p.map((v,j)=>v+(q[j]-v)*n),zz=i;
+    add(T(.97,0,0),S,.1,.085);add(T(.82,.12,zz*.04),T(.9,.08,zz*.23),.09,.07,"pec");add(T(.4,-.05,zz*.09),T(.85,-.07,zz*.21),.06,.11,"lat");add(T(1.1,-.04,zz*.02),T(.94,-.06,zz*.2),.065,.06,"trap");
+    for(const a of [.22,.42])add(T(a,.11,zz*.055),T(a+.09,.12,zz*.055),.052,.052,"abs");
+    add(T(0,-.09,zz*.1),T(.08,-.08,zz*.1),.13,.11,"glute");add(S,m3(S,E,.34),.125,.065,"delt");
+    add(E,E,.066,.066,"arm");add(S,E,.075,.058,"arm");add(m3(S,E,.35),m3(S,E,.72),.092,.065,"arm");add(m3(E,H,.12),H,.082,.036);add(H,toward(E,H,Math.hypot(...H.map((v,j)=>v-E[j]))+.09),.052,.038);
+    add(K,K,.078,.078);add(P,K,.135,.072,"thigh");add(o(m3(P,K,.15),.04),o(m3(P,K,.72),.035),.125,.078,"thigh");add(K,Ft,.072,.042);add(o(m3(K,Ft,.18),-.035),o(m3(K,Ft,.45),-.02),.085,.055,"calf");
+    const toe=A.toe&&!(i>0&&A.F2)?U3(A.toe,z(9.5)):A.L?o(Ft,.16):A.line?[Ft[0]-.05,Ft[1]-.1,Ft[2]]:[Ft[0]+F[0]*.17,Ft[1]+F[1]*.17-.03,Ft[2]];
+    add(Ft,toe,.055,.042);
+  }
+  const P=A.p||[],Z=(p,z)=>[p[0],p[1],z],bar=c=>{add(Z(c,-.85),Z(c,.85),.03,.03,"m");for(const z of [-.68,.68])add(Z(c,z-.04),Z(c,z+.04),.17,.17,"m")},mid=Z(hands[0],0);
+  for(let j=0;j<P.length;j++){const n=P[j];
+    if(["db","db1","barS","barH","cable","bench"].includes(n)&&GEAR<2)continue;
+    if(n=="bar"&&GEAR<2&&!["pullup","pulldown","inverted","invbent","kneeraise"].includes(id))continue;
+    if(n=="bar")["pullup","pulldown","inverted","invbent","kneeraise"].includes(id)?add(Z(mid,-.8),Z(mid,.8),.035,.035,"m"):bar(mid);
+    if(n=="barS")bar([SH[0]-F[0]*.14,SH[1]+.03,0]);
+    if(n=="barH")bar(T(.05,.2,0));
+    if(n=="db")for(const h of hands){add(Z(h,h[2]-.1),Z(h,h[2]+.1),.03,.03,"m");for(const s of [-.11,.11])add(Z(h,h[2]+s-.02),Z(h,h[2]+s+.02),.09,.09,"m")}
+    if(n=="db1")add([mid[0],mid[1]-.08,0],[mid[0],mid[1]+.12,0],.1,.1,"m");
+    if(n=="rails")for(const h of hands)add([h[0]-.45,h[1],h[2]*1.1],[h[0]+.45,h[1],h[2]*1.1],.035,.035,"m");
+    if(n=="strap")for(const h of hands)add(h,U3(foot,h[2]*25),.018,.018,"m");
+    if(n=="box"){const c=U3([P[j+1],P[j+2]]);add(Z(c,-.25),Z(c,.25),.24,.24,"m")}
+    if(n=="bench")add(U3([P[j+1],P[j+2]]),U3([P[j+3],P[j+4]]),.11,.11,"m");
+    if(n=="cable")add(U3([P[j+1],P[j+2]]),mid,.015,.015,"m");
+  }
+  if(A.roll){const y0=(155-hip[1])/50,R=p=>[p[0],y0+p[2],-(p[1]-y0)];for(const c of out){c[0]=R(c[0]);c[1]=R(c[1])}}
+  return out;
+}
+const FIT={},BUF={a:new Float32Array(N*4),b:new Float32Array(N*4),h:new Float32Array(N)};
+function draw(id,k,yaw,t){
+  const fit=FIT[id]||(FIT[id]=(()=>{let lo=[9,9],hi=[-9,-9];for(const q of [0,.5,1])for(const [p,s,r,r2] of build(id,k,q))for(const [pt,w] of [[p,r],[s,r2]])for(const j of [0,1]){lo[j]=Math.min(lo[j],pt[j]-w);hi[j]=Math.max(hi[j],pt[j]+w)}const hw=(hi[0]-lo[0])/2,hh=(hi[1]-lo[1])/2;return{x:(hi[0]+lo[0])/2,y:(hi[1]+lo[1])/2,z:Math.max(hh+.35,hw/1.5+.15,1.1),r:Math.hypot(hw,hh)+.4}})());
+  const A=BUF.a,B=BUF.b,h=BUF.h,list=build(id,k,t);
+  for(let i=0;i<N;i++){const c=list[i]||[[0,-9,0],[0,-9,0],0,0,0],g=c[4]<0?1:1.18;A.set([c[0][0]-fit.x,c[0][1],c[0][2],c[2]*g],i*4);B.set([c[1][0]-fit.x,c[1][1],c[1][2],c[3]*g],i*4);h[i]=c[4]}
+  gl.uniform4fv(U.a,A);gl.uniform4fv(U.b,B);gl.uniform1fv(U.h,h);gl.uniform1f(U.yaw,yaw);gl.uniform1f(U.cnt,Math.min(N,list.length));gl.uniform3f(U.v,fit.y,fit.z/4.6,fit.r*fit.r);gl.drawArrays(4,0,3);
+}
+// a/b: hip, shoulder, hand, foot (x,y) at start and end of lowering. d: straight-arm directions. L: straight-leg directions
+const stand=[100,86,100,34,103,87,100,153],bar175=[175,150];
+const M={
+squat:{a:[100,88,100,36,108,88,100,153],b:[74,120,100,75,148,78,100,153],e:[110,110],n:[170,110]},
+goblet:{a:[100,88,100,36,116,56,100,153],b:[74,120,100,75,116,95,100,153],e:[105,150],n:[170,110],p:["db1"],z:4},
+backsq:{a:[100,88,100,36,108,40,100,153],b:[74,120,100,75,108,79,100,153],e:[70,120],n:[170,110],p:["barS"]},
+pushup:{a:[0,0,64,104,60,153,175,150],b:[0,0,55,138,60,153,175,150],e:[110,110],n:[120,200],line:1,fs:-1},
+incline:{a:[0,0,80,75,65,115,175,153],b:[0,0,66,104,65,115,175,153],e:[120,100],n:[120,200],line:1,fs:-1,p:["box",65,128]},
+decline:{a:[0,0,55,101,60,153,172,113],b:[0,0,52,134,60,153,172,113],e:[110,120],n:[120,200],line:1,fs:-1,p:["box",176,126]},
+dips:{a:[104,95,98,43,100,95,75,130],b:[100,123,90,72,100,95,65,150],e:[55,60],n:[140,130],s:1,p:["rails"]},
+bench:{a:[115,115,63,115,63,62,150,153],b:[115,115,63,115,70,102,150,153],e:[95,150],n:[140,70],p:["bar","bench",45,127,120,127]},
+pike:{a:[132,88,92,121,50,153,150,153],b:[111,98,72,133,50,153,150,153],e:[120,125],n:[160,90],fs:-1},
+bentpike:{a:[118,92,82,121,48,153,132,153],b:[102,102,66,134,48,153,132,153],e:[115,125],n:[180,150],fs:-1},
+seatpress:{a:[100,120,100,68,106,16,135,153],b:[100,120,100,68,114,62,135,153],e:[130,95],n:[135,90],p:["db","bench",82,132,108,132]},
+ohp:{a:[100,86,100,34,104,-19,100,153],b:[100,86,100,34,114,38,100,153],e:[130,60],n:[120,120],p:["bar"]},
+towel:{a:[80,146,80,94,96,118,148,150],b:[80,146,80,94,132,116,148,150],e:[45,130],n:[115,90],p:["strap"]},
+cablerow:{a:[80,120,80,68,96,98,140,150],b:[80,120,80,68,132,86,140,150],e:[40,100],n:[120,90],p:["cable",180,90,"bench",66,132,92,132]},
+inverted:{a:[0,0,76,85,58,60,175,153],b:[0,0,61,114,58,60,175,153],e:[110,150],n:[120,200],line:1,p:["bar"]},
+invbent:{a:[118,100,68,88,58,60,150,153],b:[111,125,60,112,58,60,150,153],e:[100,150],n:[150,80],s:1,p:["bar"]},
+chestrow:{a:[85,105,122,68,116,92,60,153],b:[85,105,122,68,130,120,60,153],e:[80,70],n:[100,140],p:["db","bench",100,112,128,84]},
+pullup:{a:[104,88,90,38,100,15,70,130],b:[100,120,100,68,100,15,74,158],e:[140,50],n:[140,120],s:1,p:["bar"]},
+pulldown:{a:[100,120,94,69,110,62,138,153],b:[100,120,97,68,108,16,138,153],e:[105,110],n:[135,90],p:["bar","cable",108,-30,"bench",88,132,112,132]},
+bridge:{a:[97,124,52,148,104,153,140,153],b:[104,148,52,148,104,153,140,153],e:[80,175],n:[120,60],s:1},
+slide:{a:[99,125,52,148,104,153,135,153],b:[101,132,52,148,104,153,166,153],e:[80,175],n:[130,60],s:1},
+elevbridge:{a:[98,114,52,148,104,153,140,120],b:[104,146,52,148,104,153,140,120],e:[80,175],n:[120,60],s:1,p:["box",146,133]},
+singlethrust:{a:[97,124,52,148,104,153,140,153],b:[104,148,52,148,104,153,140,153],F2:[[160,95],[165,122]],e:[80,175],n:[120,60],s:1},
+hipthrust:{a:[112,118,60,118,112,108,145,153],b:[103,145,60,118,103,135,145,153],e:[70,150],n:[140,70],s:1,p:["barH","bench",40,131,56,131]},
+rdl:{a:stand,b:[80,92,125,66,125,118,100,153],e:[90,60],n:[110,120],p:["bar"]},
+dbrdl:{a:stand,b:[80,92,125,66,125,118,100,153],e:[90,60],n:[110,120],p:["db"]},
+split:{a:[100,91,100,39,102,93,125,153],b:[100,116,102,64,104,118,125,153],F2:[[68,150],[68,150]],e:[70,80],n:[180,120],n2:[90,200]},
+dbsplit:{like:"split",p:["db"]},
+bulgarian:{a:[95,90,98,38,100,92,128,153],b:[95,116,100,64,102,118,128,153],F2:[[55,118],[55,118]],e:[70,80],n:[180,120],n2:[90,200],p:["box",45,139]},
+hollow:{a:[105,150,55,136,8,118,170,130],b:[105,150,56,133,10,114,170,126],e:[30,100],n:[140,110]},
+tuck:{a:[105,150,55,136,100,112,135,112],b:[105,150,56,133,101,110,134,110],e:[70,150],n:[100,60]},
+deadbug:{a:[105,148,53,148,54,95,140,113],b:[105,148,53,148,54,95,170,140],H2:[[54,95],[2,138]],F2:[[140,113],[140,113]],e:[30,120],n:[100,60]},
+kneeraise:{a:[100,120,100,68,100,15,138,122],b:[100,120,100,68,100,15,92,160],e:[130,50],n:[170,90],s:1,p:["bar"]},
+crunch:{a:[100,118,102,66,106,48,64,152],b:[100,118,78,70,60,60,64,152],e:[80,100],n:[90,165],p:["cable",62,-10]},
+lateral:{a:stand,b:stand,d:[[.1,0,1],[0,1,.15]],n:[120,120],p:["db"],y:1.3},
+fly:{a:[80,92,125,66,0,0,100,153],b:[80,92,125,66,0,0,100,153],d:[[0,.1,1],[0,1,.1]],n:[110,120],p:["db"],y:1.1},
+yraise:{a:[105,148,53,144,0,0,170,150],b:[105,148,53,146,0,0,170,150],d:[[-.8,-.45,.5],[-.95,.05,.5]],n:[140,200],fs:-1,y:.9},
+curl:{a:[100,86,100,34,120,44,100,153],b:stand,e:[80,70],n:[120,120],p:["db"]},
+pushdown:{a:[100,86,100,34,112,87,100,153],b:[100,86,100,34,118,54,100,153],e:[75,60],n:[120,120],p:["cable",125,-10]},
+sideleg:{a:[100,139,48,139,12,139,170,139],b:[100,139,48,139,12,139,170,139],L:[[1,0,.6],[1,0,.02]],L0:[1,0,0],e:[30,160],roll:1,y:0},
+abduct:{a:stand,b:stand,L:[[0,1,.65],[0,1,.05]],L0:[0,1,.02],e:[80,60],y:1.4},
+calf:{a:[100,75,100,23,103,76,100,142],b:stand,e:[80,60],n:[120,110],toe:[118,154]},
+onecalf:{like:"calf",F2:[[72,112],[72,123]]},
+machcalf:{like:"calf",a:[100,75,100,23,108,29,100,142],b:[100,86,100,34,108,40,100,153],e:[70,70],p:["barS"]},
+stepup:{a:[124,56,128,4,131,57,128,123],b:[100,86,108,35,111,88,128,123],F2:[[120,123],[88,153]],e:[90,30],n:[180,80],n2:[160,90],p:["box",134,144]}};
+for(const k in M)if(M[k].like)M[k]={...M[M[k].like],...M[k]};
+M.closepush={...M.pushup,z:6};M.closeincline={...M.incline,z:6};
+const NAMES={"Bodyweight squat":"squat","Tempo squat (4 s down)":"squat","Goblet squat":"goblet","Barbell back squat":"backsq","Incline push-up":"incline","Decline push-up":"decline","Dips":"dips","Dumbbell bench press":"bench","Barbell bench press":"bench","Bent-knee pike push-up":"bentpike","Pike push-up":"pike","Seated dumbbell press":"seatpress","Standing overhead press":"ohp","Towel row":"towel","Slow towel row (hard squeeze)":"towel","Inverted row, knees bent":"invbent","Inverted row, feet forward":"inverted","Seated cable row":"cablerow","Chest-supported row":"chestrow","Negative chin-up":"pullup","Pull-up":"pullup","Lat pulldown":"pulldown","Pull-up or pulldown":"pullup","Glute bridge":"bridge","Hamstring slide":"slide","Dumbbell Romanian deadlift":"dbrdl","Barbell Romanian deadlift":"rdl","Supported split squat":"split","Dumbbell split squat":"dbsplit","Bulgarian split squat":"bulgarian","Tucked hollow hold":"tuck","Hollow body hold":"hollow","Dead bug":"deadbug","Hanging knee raise":"kneeraise","Cable crunch":"crunch","Backpack lateral raise":"lateral","Dumbbell lateral raise":"lateral","Prone Y raise":"yraise","Reverse fly":"fly","Backpack curl":"curl","Dumbbell curl":"curl","Close-grip incline push-up":"closeincline","Close-grip push-up":"closepush","Cable pushdown":"pushdown","Elevated glute bridge":"elevbridge","Dumbbell hip thrust":"hipthrust","Single-leg hip thrust":"singlethrust","Barbell hip thrust":"hipthrust","Side-lying leg raise":"sideleg","Cable or machine hip abduction":"abduct","Calf raise":"calf","Single-leg calf raise":"onecalf","Machine calf raise":"machcalf","Step-up":"stepup"};
+const mix=(a,b,t)=>a+(b-a)*t,mixv=(a,b,t)=>a.map((v,i)=>mix(v,b[i],t));
+const toward=(a,b,l)=>{const d=Math.hypot(...b.map((v,i)=>v-a[i]))||1;return a.map((v,i)=>v+(b[i]-v)*l/d)};
+// two-bone solver; sg picks the bend side so elbows and knees fold only the way real hinges do
+function ik(a,c,l1,l2,sg){
+  const dx=c[0]-a[0],dy=c[1]-a[1],r=Math.hypot(dx,dy)||1,d=Math.max(1,Math.min(r,l1+l2-.01)),x=(l1*l1-l2*l2+d*d)/(2*d),y=Math.sqrt(Math.max(0,l1*l1-x*x)),ux=dx/r,uy=dy/r;
+  const o=[1,-1].map(s=>[a[0]+ux*x-s*uy*y,a[1]+uy*x+s*ux*y]),cr=p=>(p[0]-a[0])*(c[1]-p[1])-(p[1]-a[1])*(c[0]-p[0]);
+  return cr(o[0])*sg>=cr(o[1])*sg?o[0]:o[1];
+}
+const reach=(a,c,L)=>Math.hypot(c[0]-a[0],c[1]-a[1])>L?toward(a,c,L):c;
+// 2 s lowering, short pause, 1 s lifting, short pause
+function tempo(now){const s=now/1000%3.8,e=x=>(1-Math.cos(Math.PI*x))/2;return s<2?e(s/2):s<2.4?1:s<3.4?1-e(s-2.4):0}
+let last=0;
+function frame(now){
+  requestAnimationFrame(frame);
+  if(!gl||document.hidden||now-last<42)return;last=now;
+  const vis=anim.map(a=>{const r=a.s.getBoundingClientRect();return[a,r.top<innerHeight&&r.bottom>0?Math.abs((r.top+r.bottom)/2-innerHeight/2):-1]}).filter(x=>x[1]>=0).sort((p,q)=>p[1]-q[1]);
+  vis.forEach(([a],n)=>{if(n>1&&a.seen)return;a.seen=true;draw(a.id,a.k,a.yaw,n>1||still?0:tempo(now));a.s.getContext("2d").drawImage(cv,0,0)});
+}
+requestAnimationFrame(frame);
+(async()=>{
+  try{
+    const db=await window.claude?.use("db"),u=await window.claude?.use("user"),id=await u?.id();
+    if(db&&id){const ref=db.doc("data/users/"+id+"/coach/state"),snap=await ref.get();if(snap.exists)S=JSON.parse(snap.data().json);
+      let q=Promise.resolve();save=()=>{const json=JSON.stringify(S);return q=q.then(()=>ref.set({json})).then(()=>true,()=>false)}}
+    else{ // normal website (e.g. GitHub Pages): keep progress in this browser
+      const KEY="forgeCoach.v1";let raw=null;
+      try{raw=localStorage.getItem(KEY);if(raw)S=JSON.parse(raw);
+        save=async()=>{try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}}}
+      catch(e){if(raw)try{localStorage.setItem(KEY+".bad",raw)}catch(_){}note=raw?"Saved data couldn’t be read, so it was set aside. Restore a backup if you have one.":"Your browser is blocking saving (private mode?). Progress won’t be kept."}
+    }
+  }catch(e){note="Couldn’t load saved progress; nothing will be overwritten."}
+  sample=await window.claude?.use("sample").catch(()=>null);
+  S.a?plan():quiz();
+})();
 </script></body></html>
